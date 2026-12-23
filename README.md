@@ -11,6 +11,8 @@ npm run build    # kutengeneza toleo la uzalishaji (dist/)
 npm run preview  # kuangalia toleo la build
 ```
 
+Bila backend ya ndani, `npm run dev` husoma maudhui kutoka tovuti halisi; fomu na kuingia kwenye akaunti vimezuiwa.
+
 ## Nembo ya Kanisa
 
 Weka nembo rasmi ya KKKT hapa: **`public/logo.png`** (au `public/logo.svg`).
