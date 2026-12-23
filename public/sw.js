@@ -9,7 +9,7 @@
  * HAIHIFADHI kamwe: /api/me*, /api/auth*, /api/verify*, /admin, /ofisi, /sanctum, maombi yasiyo GET,
  * wala majibu yenye kuki za akaunti — taarifa binafsi, za fedha na za kichungaji haziwekwi kwenye kifaa.
  */
-const VERSION = 'kkkt-v1'
+const VERSION = 'kkkt-v2'
 const STATIC = `${VERSION}-static`
 const PAGES = `${VERSION}-pages`
 const DATA = `${VERSION}-data`

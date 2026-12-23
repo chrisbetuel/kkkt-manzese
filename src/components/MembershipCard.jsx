@@ -35,7 +35,7 @@ export default function MembershipCard({ profile }) {
       <div className="print-card mx-auto w-full max-w-[420px] overflow-hidden rounded-[20px] bg-navy-950 text-white shadow-card [aspect-ratio:1.586/1]">
         <div className="flex h-full flex-col justify-between p-4 sm:p-5">
           <div className="flex items-center gap-3">
-            <img src="/logo.svg" alt="" className="h-9 w-9 rounded-full bg-white object-contain p-0.5" />
+            <img src="/logo.png" alt="" className="h-9 w-9 rounded-full bg-white object-contain p-0.5" />
             <div className="leading-tight">
               <p className="text-[13px] font-extrabold tracking-tight">KKKT {t('Usharika wa Manzese', 'Manzese Parish')}</p>
               <p className="text-[9.5px] uppercase tracking-[0.16em] text-gold-300">{t('Kadi ya Mshirika', 'Membership Card')}</p>

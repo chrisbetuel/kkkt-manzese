@@ -19,7 +19,7 @@ Weka nembo rasmi ya KKKT hapa: **`public/logo.png`** (au `public/logo.svg`).
 Ikiwa haipo, tovuti hutumia nembo ya muda `public/logo.svg`.
 Ukibadilisha jina la faili, sasisha `src/data/site.js` → `church.logo`.
 
-Favicon: `public/favicon.svg`.
+Favicon na ikoni za simu: `public/icons/`. Ukibadilisha nembo, ongeza namba ya `VERSION` kwenye `public/sw.js` ili wageni waone mpya.
 
 ## Kuhariri Maudhui
 
