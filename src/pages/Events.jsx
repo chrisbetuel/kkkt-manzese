@@ -6,6 +6,7 @@ import Icon from '../components/Icon.jsx'
 import { useApi } from '../lib/api.js'
 import { useLang, useMeta } from '../lib/prefs.jsx'
 import { fmtDate, fmtTime, monthName } from '../lib/format.js'
+import { currentEvent } from '../lib/corrections.js'
 import { fallbackPhotos } from '../lib/photos.js'
 
 const pad = (n) => String(n).padStart(2, '0')
@@ -21,9 +22,10 @@ export default function Events() {
 
   const path =
     view === 'calendar' ? `/events?month=${cursor.y}-${pad(cursor.m + 1)}` : view === 'past' ? '/events?past=1' : '/events'
-  const { data, loading } = useApi(path)
-  const events = useMemo(() => (data || []).filter((e) => !tag || e.tag === tag), [data, tag])
-  const tags = useMemo(() => [...new Set((data || []).map((e) => e.tag).filter(Boolean))], [data])
+  const { data: raw, loading } = useApi(path)
+  const data = useMemo(() => (raw || []).map(currentEvent), [raw])
+  const events = useMemo(() => data.filter((e) => !tag || e.tag === tag), [data, tag])
+  const tags = useMemo(() => [...new Set(data.map((e) => e.tag).filter(Boolean))], [data])
   const photos = fallbackPhotos(events)
 
   return (

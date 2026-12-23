@@ -24,6 +24,20 @@ export const currentSacraments = (list) =>
 const MIDWEEK = services.find((x) => x.name === 'Ibada ya Katikati ya Wiki')
 export const serviceTime = (x) => (x.name === MIDWEEK.name && x.time_label === '18:30am' ? MIDWEEK.time : x.time_label)
 
+/**
+ * "Masifa ya jioni" ni ibada ile ile ya katikati ya wiki: tukio hilo huonyeshwa kwa jina na muda wa ibada hiyo.
+ * Hupokea tukio la /content (time_label) au la /events (timeLabel).
+ */
+export function currentEvent(e) {
+  if (!e || !/^\s*masifa ya jioni\s*$/i.test(e.title || '')) return e
+  const out = { ...e, title: MIDWEEK.name }
+  for (const k of ['time_label', 'timeLabel']) if (out[k] === '18:30am') out[k] = MIDWEEK.time
+  for (const k of ['date_label', 'dateLabel']) if (out[k] === 'daily') out[k] = 'Kila siku'
+  if (/^kila siku$/i.test(out.tag || '')) out.tag = 'Ibada'
+  if (/\[JAZA/i.test(out.description || '')) out.description = MIDWEEK.note
+  return out
+}
+
 export const currentChecklist = (list) => (list.some((x) => /katekism/i.test(x)) ? baptismChecklist : list)
 
 // ---- uongozi ----

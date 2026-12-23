@@ -5,13 +5,15 @@ import { PageIntro, Loading, Empty, BackLink, Input, ErrorNote, SuccessNote, Bad
 import Icon from '../components/Icon.jsx'
 import { apiFetch, apiUrl, errorText, useApi } from '../lib/api.js'
 import { useAuth, useLang, useMeta } from '../lib/prefs.jsx'
+import { currentEvent } from '../lib/corrections.js'
 import { fmtDate, fmtTime, googleCalendarUrl, waShare } from '../lib/format.js'
 
 export default function EventDetail() {
   const { slug } = useParams()
   const { t, lang } = useLang()
   const { user } = useAuth()
-  const { data: e, loading, error, reload } = useApi(`/events/${slug}`)
+  const { data, loading, error, reload } = useApi(`/events/${slug}`)
+  const e = currentEvent(data)
   const [form, setForm] = useState({ name: '', phone: '', guests: 0 })
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState({ ok: '', err: '' })

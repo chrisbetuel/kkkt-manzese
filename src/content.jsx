@@ -3,7 +3,7 @@ import * as S from './data/site.js'
 import { apiFetch, apiUrl as _apiUrl } from './lib/api.js'
 import { fmtDate, fmtTime } from './lib/format.js'
 import {
-  currentChecklist, currentLeaders, currentPastorName, currentSacraments, fixTerms, serviceTime, withoutRemoved,
+  currentChecklist, currentEvent, currentLeaders, currentPastorName, currentSacraments, fixTerms, serviceTime, withoutRemoved,
 } from './lib/corrections.js'
 
 export const apiUrl = _apiUrl
@@ -83,7 +83,7 @@ function normalize(d) {
       slug: x.slug, name: x.name, kind: x.kind || 'ministry', leader: x.leader, meets: x.meets,
       icon: x.icon, color: x.color || 'from-navy-800 to-navy-950', text: x.description, image: x.imageUrl || '',
     })),
-    events: nonEmpty(d.events, []).map((x) => ({
+    events: nonEmpty(d.events, []).map(currentEvent).map((x) => ({
       slug: x.slug, title: x.title, tag: x.tag, startsAt: x.starts_at, endsAt: x.ends_at,
       // tarehe halisi hupewa kipaumbele; maandishi ya ofisi hutumika kwa matukio ya kujirudia
       date: x.starts_at ? fmtDate(x.starts_at) : x.date_label,

@@ -54,6 +54,7 @@ Also in the live data:
 - Settings, `sacraments`: Ubatizo Mtakatifu and Sakramenti ya Meza ya Bwana only.
 - Settings, `baptismChecklist`: replace "masomo ya katekism" with "mafundisho ya maandalizi ya ubatizo".
 - Service times: "Katekesi / Shule ya Jumapili" becomes "Shule ya Jumapili"; the midweek time "18:30am" becomes "Saa 12:00 jioni – 1:30 usiku".
+- Event "masifa ya jioni" is the same service as "Ibada ya Katikati ya Wiki": rename it to that, with the time "Saa 12:00 jioni – 1:30 usiku", date "Kila siku", tag "Ibada" and description "Maombi na Neno".
 - Announcement "Kikao cha Halmashauri ya Usharika" becomes "Kikao cha Baraza la Wazee".
 
 ## 4. Admin dashboard

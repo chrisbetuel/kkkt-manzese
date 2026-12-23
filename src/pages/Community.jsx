@@ -6,6 +6,7 @@ import Icon from '../components/Icon.jsx'
 import { EventCard } from './Events.jsx'
 import { errorText, useApi } from '../lib/api.js'
 import { useLang, useMeta } from '../lib/prefs.jsx'
+import { currentEvent } from '../lib/corrections.js'
 import { postSubmission } from '../content.jsx'
 
 /** Orodha ya jumuiya (taarifa za umma tu: jina, eneo, siku ya kukutana). */
@@ -62,7 +63,7 @@ export function MinistryDetail() {
             {d.image && <img src={d.image} alt="" className="mb-6 aspect-[16/9] w-full rounded-3xl object-cover" />}
             <h2 className="text-xl font-extrabold">{t('Matukio yajayo', 'Upcoming events')}</h2>
             {d.events?.length ? (
-              <div className="mt-4 grid gap-4 sm:grid-cols-2">{d.events.map((e) => <EventCard key={e.slug} e={e} photo={e.image} />)}</div>
+              <div className="mt-4 grid gap-4 sm:grid-cols-2">{d.events.map(currentEvent).map((e) => <EventCard key={e.slug} e={e} photo={e.image} />)}</div>
             ) : (
               <p className="mt-3 text-sm text-soft">{t('Hakuna matukio yaliyotangazwa kwa sasa.', 'No events announced at the moment.')}</p>
             )}

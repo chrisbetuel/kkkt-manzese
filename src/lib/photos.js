@@ -14,7 +14,7 @@ export const CHURCH_PHOTOS = [
 // tukio lisilo na picha hupewa picha kulingana na aina/jina lake
 const MATCH = [
   [/ubatizo|mtoto|watoto|shule ya jumapili/, 'baba-na-mtoto'],
-  [/maombi|sala|masifa|mkesha/, 'maombi-ibada'],
+  [/maombi|sala|masifa|mkesha|katikati ya wiki/, 'maombi-ibada'],
   [/mahubiri|neno|semina|mafundisho|kipaimara/, 'mahubiri-mimbari'],
   [/krismasi|pasaka|sikukuu|ibada/, 'mchungaji-madhabahu'],
   [/vijana|harambee|ujenzi|mkutano|ushirika|diakonia|wagonjwa/, 'washirika'],
