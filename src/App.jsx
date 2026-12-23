@@ -15,7 +15,6 @@ const Events = page(() => import('./pages/Events.jsx'))
 const EventDetail = page(() => import('./pages/EventDetail.jsx'))
 const Sermons = page(() => import('./pages/Sermons.jsx'))
 const SermonDetail = page(() => import('./pages/SermonDetail.jsx'))
-const UploadSermon = page(() => import('./pages/UploadSermon.jsx'))
 const Giving = page(() => import('./pages/Giving.jsx'))
 const Gallery = page(() => import('./pages/Gallery.jsx'))
 const Contact = page(() => import('./pages/Contact.jsx'))
@@ -71,7 +70,6 @@ export default function App() {
             <Route path="/matukio" element={<Events />} />
             <Route path="/matukio/:slug" element={<EventDetail />} />
             <Route path="/mahubiri" element={<Sermons />} />
-            <Route path="/mahubiri/pakia" element={<UploadSermon />} />
             <Route path="/mahubiri/:slug" element={<SermonDetail />} />
             <Route path="/habari" element={<News />} />
             <Route path="/habari/:slug" element={<NewsDetail />} />
@@ -94,7 +92,8 @@ export default function App() {
             <Route path="/ubatizo" element={<Baptism />} />
             <Route path="/jiunge" element={<JoinTeam />} />
             <Route path="/kujitolea" element={<Volunteer />} />
-            {/* sehemu ya ushuhuda imeondolewa — viungo vya zamani vinarudi mwanzo */}
+            {/* sehemu zilizoondolewa — viungo vya zamani visivunjike */}
+            <Route path="/mahubiri/pakia" element={<Navigate to="/mahubiri" replace />} />
             <Route path="/ushuhuda" element={<Navigate to="/" replace />} />
             <Route path="/maombi" element={<Prayer />} />
             <Route path="/jisajili" element={<Register />} />

@@ -78,7 +78,7 @@ The site never publishes invented information. The following must be entered in 
 
 - **Settings:** phone numbers, address, P.O. Box, year founded, history, vision, mission, Holy Communion schedule, livestream links, welcome message, Pastor's photo.
 - **Giving Methods:** the real M-Pesa, Tigo and bank account numbers. Methods without a number are hidden.
-- **Leaders:** names for the Parish Council positions.
+- **Leaders:** replace the outdated names of the parish office and Baraza la Wazee (see `BACKEND-UONGOZI.md`).
 - **Service Times:** remove the duplicate and fix the "18:30am" entry.
 - **Departments and Ministries:** leader names. Also review the hidden ministries created by the migration.
 - **Testimonies:** the section was removed from the website on 17 Nov 2026 (page, links, public API). Existing records are kept and reachable at `/admin/testimonies`.

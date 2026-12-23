@@ -34,12 +34,11 @@ namba za M-Pesa/benki, majina ya viongozi, saa za ibada, n.k.).
 |------|---------|
 | `/` | Nyumbani — skrini moja isiyosogezwa (no scroll); utambulisho + viungo kwa kila sehemu |
 | `/kuhusu` | Kuhusu Sisi (Historia, Dira, Dhamira, Imani) |
-| `/uongozi` | Uongozi wa Kanisa |
+| `/uongozi` | Uongozi: Ofisi Kuu ya Usharika, Baraza la Wazee na Kamati ya Utendaji |
 | `/ratiba` | Ratiba ya Ibada na Huduma |
 | `/idara` | Idara na Vikundi |
 | `/matukio` | Matukio na Kalenda |
 | `/mahubiri` | Habari na Mahubiri (sikiliza / tazama / soma) |
-| `/mahubiri/pakia` | Pakia hubiri (timu ya media) |
 | `/michango` | Sadaka, Zaka na Michango |
 | `/matunzio` | Picha na Video |
 | `/wasiliana` | Wasiliana Nasi (fomu + ramani) |
@@ -47,20 +46,14 @@ namba za M-Pesa/benki, majina ya viongozi, saa za ibada, n.k.).
 | `/ubatizo` | Jiandikishe kwa Ubatizo |
 | `/jiunge` | Jiunge na kwaya / timu (Kwaya Kuu, Vijana, Wamama, Kalvari) |
 | `/kujitolea` | Jiandikishe kujitolea |
-| `/ushuhuda` | Ushuhuda — soma na shiriki wako |
 
-## Fomu (Contact, Ubatizo, Jiunge, Kujitolea, Ushuhuda, Pakia Hubiri)
+## Fomu (Contact, Ubatizo, Jiunge, Kujitolea)
 
 Fomu zote kwa sasa zinaonyesha ujumbe wa mafanikio pekee (hazitumi popote).
 Kuunganisha na barua pepe / backend halisi:
 
 - Njia rahisi: **Formspree** au **EmailJS** — badilisha `onSubmit`/`handleSubmit` katika kila ukurasa,
   au katika kifuniko cha pamoja **`src/components/Form.jsx`** (`FormPanel`).
-- **Ushuhuda** (`src/pages/Testimonies.jsx`): mawasilisho huhifadhiwa kwenye `localStorage` ya kivinjari
-  na huonekana yakiwa na alama "Inasubiri idhini". Kwa uchapishaji halisi, unahitaji backend + mfumo wa idhini.
-- **Pakia Hubiri** (`src/pages/UploadSermon.jsx`): kupakia faili kikweli kunahitaji hifadhi
-  (mfano Cloudinary, S3, au YouTube kwa video) + backend. Ongeza `audioUrl` / `youtubeId`
-  kwenye vitu vya `sermons` katika `src/data/site.js` ili kicheza sauti/video kionekane.
 
 ## Toleo la vifurushi
 

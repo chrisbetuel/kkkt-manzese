@@ -7,6 +7,9 @@ import { useApi } from '../lib/api.js'
 import { useLang, useMeta } from '../lib/prefs.jsx'
 import { fmtDate, waShare } from '../lib/format.js'
 import { fallbackPhotos } from '../lib/photos.js'
+import { fixTerms } from '../lib/corrections.js'
+
+const fixAnnouncement = (a) => a && { ...a, title: fixTerms(a.title), body: fixTerms(a.body) }
 
 /** Habari na Matangazo (ya umma tu — matangazo ya vikundi huonekana kwenye akaunti za wanachama). */
 export default function News() {
@@ -14,7 +17,7 @@ export default function News() {
   const [page, setPage] = useState(1)
   const { data, loading } = useApi(`/announcements?page=${page}`)
   useMeta(t('Habari na Matangazo', 'News & Announcements'))
-  const items = data?.data || []
+  const items = (data?.data || []).map(fixAnnouncement)
   const photos = fallbackPhotos(items, { offset: 2 })
 
   return (
@@ -55,7 +58,8 @@ export default function News() {
 export function NewsDetail() {
   const { slug } = useParams()
   const { t, lang } = useLang()
-  const { data: a, loading, error } = useApi(`/announcements/${slug}`)
+  const { data, loading, error } = useApi(`/announcements/${slug}`)
+  const a = fixAnnouncement(data)
   useMeta(a?.title, a?.body)
 
   if (loading) return <Section tint="white"><Loading rows={1} /></Section>

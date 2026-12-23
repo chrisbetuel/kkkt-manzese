@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import PageHeader from '../components/PageHeader.jsx'
 import { Section, SectionTitle } from '../components/Section.jsx'
 import Icon from '../components/Icon.jsx'
 import Lightbox from '../components/Lightbox.jsx'
+import { PageIntro } from '../components/ui.jsx'
+import { useMeta } from '../lib/prefs.jsx'
 import { useSite } from '../content.jsx'
 
 function Contact({ phone, email }) {
@@ -65,72 +66,115 @@ function Avatar({ src, name, className = '', onView }) {
   )
 }
 
+/** Kadi moja ya kiongozi: picha, nafasi, jina, majukumu na mawasiliano. */
+function LeaderCard({ person: p, onView }) {
+  return (
+    <li className="flex flex-col overflow-hidden rounded-2xl border border-line bg-white">
+      <Avatar
+        src={p.photo}
+        name={p.name}
+        className="aspect-[4/3] w-full sm:aspect-square"
+        onView={() => onView({ src: p.photo, caption: `${p.name} — ${p.role}` })}
+      />
+      <div className="flex flex-1 flex-col p-5">
+        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-gold-700">{p.role}</p>
+        <h3 className="mt-1 text-lg font-bold">{p.name}</h3>
+        {p.bio && <p className="mt-2 text-sm leading-relaxed text-soft">{p.bio}</p>}
+        <div className="flex-1" />
+        <Contact phone={p.phone} email={p.email} />
+      </div>
+    </li>
+  )
+}
+
+function LeaderGrid({ people, onView }) {
+  return (
+    <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {people.map((p) => <LeaderCard key={`${p.role}-${p.name}`} person={p} onView={onView} />)}
+    </ul>
+  )
+}
+
+/** Safu moja ya muundo wa uongozi: chombo na nafasi zake. */
+function StructureColumn({ icon, title, text, href, people, children }) {
+  return (
+    <div className="rounded-3xl border border-line bg-white p-6 sm:p-7">
+      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-navy-950 text-gold-300"><Icon name={icon} className="h-5 w-5" /></span>
+      <h3 className="mt-4 text-xl font-extrabold"><a href={href} className="hover:text-gold-700">{title}</a></h3>
+      <p className="mt-1 text-sm text-soft">{text}</p>
+      <ul className="mt-5 space-y-3 border-l-2 border-gold-300 pl-4">
+        {people.map((p) => (
+          <li key={`${p.role}-${p.name}`} className="text-sm">
+            <span className="block font-semibold text-ink">{p.role}</span>
+            <span className="block text-soft">{p.name}</span>
+          </li>
+        ))}
+        {children}
+      </ul>
+    </div>
+  )
+}
+
 export default function Leadership() {
   const { leadership } = useSite()
-  const clergy = leadership.clergy || []
-  const council = leadership.council || []
+  const { office, council, committees } = leadership
   const [zoom, setZoom] = useState(null) // { src, caption }
+  useMeta('Uongozi wa Usharika')
 
   return (
     <>
-      <PageHeader
+      <PageIntro
         crumbs={['Uongozi']}
-        image="https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=1600&q=75"
+        eyebrow="Uongozi"
+        title="Uongozi wa Usharika"
+        intro="Usharika una vyombo viwili tofauti: Ofisi Kuu ya Usharika yenye watumishi walioajiriwa, na Baraza la Wazee linalosimamia uongozi wa usharika."
       />
 
-      {clergy.length > 0 && (
-        <Section tint="cream">
-          <SectionTitle eyebrow="Watumishi wa Neno" title="Wachungaji na Wainjilisti" />
-          <div className="grid gap-8 md:grid-cols-3">
-            {clergy.map((p, i) => (
-              <div key={i} className="rounded-2xl overflow-hidden border border-ink/12 bg-white">
-                <Avatar
-                  src={p.photo}
-                  name={p.name}
-                  className="aspect-[4/5] w-full"
-                  onView={() => setZoom({ src: p.photo, caption: `${p.name} — ${p.role}` })}
-                />
-                <div className="p-6">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-600">
-                    {p.role}
-                  </p>
-                  <h3 className="mt-1 text-xl font-semibold">{p.name}</h3>
-                  {p.bio && <p className="mt-2 text-sm text-ink/60">{p.bio}</p>}
-                  <Contact phone={p.phone} email={p.email} />
-                </div>
-              </div>
-            ))}
-          </div>
-        </Section>
-      )}
+      <Section tint="cream" className="!py-12 sm:!py-16">
+        <h2 className="mb-6 text-2xl font-extrabold">Muundo wa uongozi</h2>
+        <div className="grid items-start gap-5 md:grid-cols-2">
+          <StructureColumn icon="building" title="Ofisi Kuu ya Usharika" text="Watumishi wa kanisa" href="#ofisi-kuu" people={office} />
+          <StructureColumn icon="users" title="Baraza la Wazee" text="Usimamizi na uongozi wa usharika" href="#baraza-la-wazee" people={council}>
+            <li className="text-sm">
+              <a href="#kamati-ya-utendaji" className="block font-semibold text-ink hover:text-gold-700">Kamati ya Utendaji</a>
+              <span className="block text-soft">Wenyeviti wa kamati zote za usharika</span>
+            </li>
+          </StructureColumn>
+        </div>
+      </Section>
 
-      <Section tint="white">
-        <SectionTitle
-          eyebrow="Utawala"
-          title="Halmashauri ya Usharika"
-          intro="Kamati inayosimamia uendeshaji wa usharika."
-        />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {council.map((m, i) => (
-            <div key={i} className="rounded-2xl flex flex-col border border-ink/12 bg-cream p-5">
-              <div className="flex items-start gap-4">
-                <Avatar
-                  src={m.photo}
-                  name={m.name}
-                  className="h-20 w-20 shrink-0 rounded-full"
-                  onView={() => setZoom({ src: m.photo, caption: `${m.name} — ${m.role}` })}
-                />
-                <div className="min-w-0">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-gold-600">
-                    {m.role}
-                  </p>
-                  <p className="mt-0.5 font-semibold text-ink">{m.name}</p>
-                  {m.bio && <p className="mt-1 text-sm leading-relaxed text-ink/60">{m.bio}</p>}
-                </div>
-              </div>
-              <Contact phone={m.phone} email={m.email} />
-            </div>
-          ))}
+      <Section tint="white" id="ofisi-kuu" className="scroll-mt-20">
+        <SectionTitle eyebrow="Watumishi wa kanisa" title="Ofisi Kuu ya Usharika" intro="Watumishi wanaoendesha huduma na shughuli za kila siku za usharika." />
+        <LeaderGrid people={office} onView={setZoom} />
+      </Section>
+
+      <Section tint="cream" id="baraza-la-wazee" className="scroll-mt-20">
+        <SectionTitle eyebrow="Uongozi wa usharika" title="Baraza la Wazee" intro="Chombo cha usimamizi na uongozi wa usharika." />
+        <LeaderGrid people={council} onView={setZoom} />
+
+        <div id="kamati-ya-utendaji" className="mt-12 scroll-mt-20 rounded-3xl border border-line bg-white p-6 sm:p-8">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-700">Chini ya Baraza la Wazee</p>
+          <h3 className="mt-2 text-2xl font-extrabold">Kamati ya Utendaji</h3>
+          <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-soft">Inaundwa na wenyeviti wa kamati zote za usharika.</p>
+          {committees.length > 0 && (
+            <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {committees.map((c) => (
+                <li key={c.name} className="flex items-center gap-4 rounded-2xl border border-line bg-cream p-4">
+                  <Avatar
+                    src={c.photo}
+                    name={c.chairperson}
+                    className="h-16 w-16 shrink-0 rounded-full"
+                    onView={() => setZoom({ src: c.photo, caption: `${c.chairperson} — Mwenyekiti, ${c.name}` })}
+                  />
+                  <div className="min-w-0">
+                    <p className="font-bold text-ink">{c.name}</p>
+                    {c.chairperson && <p className="text-sm text-soft">Mwenyekiti: <span className="font-semibold text-ink">{c.chairperson}</span></p>}
+                    {c.description && <p className="mt-1 text-[13px] text-soft">{c.description}</p>}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </Section>
 

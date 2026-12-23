@@ -84,9 +84,9 @@ export const services = [
   },
   {
     day: 'Jumapili',
-    name: 'Katekesi / Shule ya Jumapili',
+    name: 'Shule ya Jumapili',
     time: '[JAZA saa]',
-    note: 'Watoto na vijana',
+    note: 'Watoto',
   },
   {
     day: 'Jumatano',
@@ -116,38 +116,22 @@ export const parishProjects = [
   { icon: 'tailoring', sw: 'Ushonaji', en: 'Tailoring', textSw: 'Huduma ya ushonaji wa nguo.', textEn: 'Clothing and tailoring services.' },
 ]
 
+// Uongozi rasmi wa usharika. Hutumika API ikishindwa, au pale admin bado ina majina ya zamani (tazama lib/corrections.js).
+// `office`: Ofisi Kuu ya Usharika (watumishi). `council`: Baraza la Wazee. Kamati husajiliwa kwenye admin tu.
 export const leadership = {
-  clergy: [
-    {
-      name: '[JAZA jina]',
-      role: 'Mchungaji Kiongozi',
-      photo:
-        'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=70',
-      bio: 'Huduma ya Neno na Sakramenti.',
-    },
-    {
-      name: '[JAZA jina]',
-      role: 'Mchungaji Msaidizi',
-      photo:
-        'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=500&q=70',
-      bio: 'Huduma za vijana na uinjilisti.',
-    },
-    {
-      name: '[JAZA jina]',
-      role: 'Mwinjilisti',
-      photo:
-        'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=500&q=70',
-      bio: 'Uinjilisti na malezi ya kiroho.',
-    },
+  office: [
+    { name: 'Rose Mbauka', role: 'Mchungaji', bio: 'Kuongoza usharika kiroho, kuhubiri Neno la Mungu na kuhudumia sakramenti.' },
+    { name: 'Neema Chally', role: 'Mwinjilisti', bio: 'Kuhubiri Injili na kuwaongoza watu kukua katika imani ya Kikristo.' },
+    { name: 'Felista Kambi', role: 'Parish Worker', bio: 'Mlezi wa Watoto na Wanawake: kuwalea na kuwasaidia watoto na wanawake wa usharika.' },
+    { name: 'Lupiana Mwalongo', role: 'Mhasibu', bio: 'Kutunza hesabu na kumbukumbu za fedha za usharika.' },
   ],
   council: [
-    { name: '[JAZA jina]', role: 'Mwenyekiti wa Halmashauri' },
-    { name: '[JAZA jina]', role: 'Katibu wa Usharika' },
-    { name: '[JAZA jina]', role: 'Mweka Hazina' },
-    { name: '[JAZA jina]', role: 'Mzee wa Kanisa' },
-    { name: '[JAZA jina]', role: 'Mzee wa Kanisa' },
-    { name: '[JAZA jina]', role: 'Mwakilishi wa Vijana' },
+    { name: 'Judith Jackson', role: 'Katibu wa Usharika', bio: 'Kutunza kumbukumbu na mawasiliano ya usharika.' },
+    { name: 'Catherine Shekiputa', role: 'Katibu Msaidizi', bio: 'Kumsaidia Katibu wa Usharika katika majukumu yake.' },
+    { name: 'Felista Mramba', role: 'Mwenyekiti wa Fedha', bio: 'Kuongoza masuala ya fedha ya usharika.' },
+    { name: 'Filbert Towo', role: 'Mtunza Hazina', bio: 'Kutunza hazina ya usharika.' },
   ],
+  committees: [],
 }
 
 export const departments = [
@@ -335,7 +319,6 @@ export const involveOptions = [
   { title: 'Jitolee Kuhudumu', text: 'Saidia katika huduma.', to: '/kujitolea', icon: 'hands' },
   { title: 'Toa Sadaka & Zaka', text: 'Changia kazi ya Injili.', to: '/michango', icon: 'hand' },
   { title: 'Ubia na Uwekezaji', text: 'Kuwa mshirika wa maendeleo.', to: '/ubia', icon: 'shield' },
-  { title: 'Pakia Hubiri', text: 'Kwa timu ya media.', to: '/mahubiri/pakia', icon: 'play' },
 ]
 
 // =============================================================
@@ -376,12 +359,7 @@ export const announcements = [
     text: 'Tafadhali angalia nyakati mpya za ibada za Jumapili.',
   },
   {
-    title: 'Usajili wa Katekism umefunguliwa',
-    date: '[JAZA tarehe]',
-    text: 'Vijana na watu wazima wanaotaka kubatizwa wajiandikishe ofisini.',
-  },
-  {
-    title: 'Kikao cha Halmashauri ya Usharika',
+    title: 'Kikao cha Baraza la Wazee',
     date: '[JAZA tarehe]',
     text: 'Wajumbe wote wahudhurie ukumbi wa usharika.',
   },
@@ -421,7 +399,7 @@ export const volunteerAreas = [
 export const baptismChecklist = [
   'Cheti cha kuzaliwa au kitambulisho',
   'Majina ya wazazi na wadhamini',
-  'Watu wazima: masomo ya katekism',
+  'Watu wazima: mafundisho ya maandalizi ya ubatizo',
   'Kupanga tarehe na ofisi ya kanisa',
 ]
 

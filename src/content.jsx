@@ -2,6 +2,9 @@ import { createContext, useContext, useEffect, useState } from 'react'
 import * as S from './data/site.js'
 import { apiFetch, apiUrl as _apiUrl } from './lib/api.js'
 import { fmtDate, fmtTime } from './lib/format.js'
+import {
+  currentChecklist, currentLeaders, currentPastorName, currentSacraments, fixTerms, serviceTime, withoutRemoved,
+} from './lib/corrections.js'
 
 export const apiUrl = _apiUrl
 
@@ -23,7 +26,7 @@ function publicBundle(b) {
 }
 
 // ---- shape returned everywhere via useSite() ----
-// Akiba (API ikishindwa): utambulisho wa kanisa tu. Matukio, mahubiri, matangazo na shuhuda
+// Akiba (API ikishindwa): utambulisho wa kanisa tu. Matukio, mahubiri na matangazo
 // HAZIONYESHWI kutoka faili la mfano — maudhui ya mfano hayaonyeshwi kama ya kweli.
 const fallbackBundle = publicBundle({
   church: S.church,
@@ -46,7 +49,7 @@ const fallbackBundle = publicBundle({
   sermons: [],
   givingMethods: [],
   partnerWays: S.partnerWays,
-  leadership: { clergy: [], council: [] },
+  leadership: S.leadership,
   galleryImages: S.galleryImages,
   quickLinks: S.quickLinks,
   homepage: {},
@@ -55,33 +58,26 @@ const fallbackBundle = publicBundle({
 
 const nonEmpty = (a, fb) => (Array.isArray(a) && a.length ? a : fb)
 
-// Marekebisho ya taarifa za zamani zilizobaki kwenye admin. Hubadilisha thamani ya zamani tu:
-// ofisi ikisahihisha kwenye /admin, taarifa ya admin ndiyo hutumika.
-const currentSacraments = (list) =>
-  nonEmpty(list, []).some((x) => ['Ndoa', 'Mazishi'].includes(x.title)) ? S.sacraments : nonEmpty(list, S.sacraments)
-
-const MIDWEEK = S.services.find((x) => x.name === 'Ibada ya Katikati ya Wiki')
-const serviceTime = (x) => (x.name === MIDWEEK.name && x.time_label === '18:30am' ? MIDWEEK.time : x.time_label)
-
 function normalize(d) {
   const s = d.settings || {}
+  const pastorWelcome = s.pastorWelcome || { ...S.pastorWelcome, photo: null }
   return {
     church: s.church || S.church,
-    pastorWelcome: s.pastorWelcome || { ...S.pastorWelcome, photo: null },
+    pastorWelcome: { ...pastorWelcome, name: currentPastorName(pastorWelcome.name, S.leadership.office) },
     beliefs: s.beliefs || S.beliefs,
     values: nonEmpty(s.values, S.values),
-    sacraments: currentSacraments(s.sacraments),
-    involveOptions: nonEmpty(s.involveOptions, S.involveOptions),
+    sacraments: currentSacraments(nonEmpty(s.sacraments, S.sacraments)),
+    involveOptions: withoutRemoved(nonEmpty(s.involveOptions, S.involveOptions)),
     givingPurposes: nonEmpty(s.givingPurposes, S.givingPurposes),
     givingInPerson: s.givingInPerson || S.givingInPerson,
     choirs: nonEmpty(s.choirs, S.choirs),
     serviceTeams: nonEmpty(s.serviceTeams, S.serviceTeams),
     volunteerAreas: nonEmpty(s.volunteerAreas, S.volunteerAreas),
-    baptismChecklist: nonEmpty(s.baptismChecklist, S.baptismChecklist),
+    baptismChecklist: currentChecklist(nonEmpty(s.baptismChecklist, S.baptismChecklist)),
     homepage: s.homepage || {},
 
     services: nonEmpty(d.services, []).map((x) => ({
-      day: x.day, name: x.name, time: serviceTime(x), note: x.note,
+      day: x.day, name: fixTerms(x.name), time: serviceTime(x), note: x.note,
     })),
     departments: nonEmpty(d.departments, []).map((x) => ({
       slug: x.slug, name: x.name, kind: x.kind || 'ministry', leader: x.leader, meets: x.meets,
@@ -96,7 +92,7 @@ function normalize(d) {
       requiresRegistration: !!x.requires_registration,
     })),
     announcements: nonEmpty(d.announcements, []).map((x) => ({
-      slug: x.slug, title: x.title, date: x.date_label, text: x.body, image: x.imageUrl || '',
+      slug: x.slug, title: fixTerms(x.title), date: x.date_label, text: fixTerms(x.body), image: x.imageUrl || '',
     })),
     sermons: nonEmpty(d.sermons, []).map((x) => ({
       slug: x.slug, title: x.title, preacher: x.preacher, series: x.series, scripture: x.scripture,
@@ -110,10 +106,12 @@ function normalize(d) {
     partnerWays: nonEmpty(d.partnerWays, []).map((x) => ({
       title: x.title, icon: x.icon, text: x.description,
     })),
-    leadership:
-      d.leadership && (d.leadership.clergy?.length || d.leadership.council?.length)
-        ? { clergy: d.leadership.clergy || [], council: d.leadership.council || [] }
-        : { clergy: [], council: [] },
+    // API: `clergy` = Ofisi Kuu ya Usharika, `council` = Baraza la Wazee, `committees` = kamati na wenyeviti wake
+    leadership: {
+      office: currentLeaders(d.leadership?.clergy, S.leadership.office),
+      council: currentLeaders(d.leadership?.council, S.leadership.council),
+      committees: nonEmpty(d.leadership?.committees, []),
+    },
 
     galleryImages: S.galleryImages,
     quickLinks: S.quickLinks,
