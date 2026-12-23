@@ -55,6 +55,14 @@ const fallbackBundle = publicBundle({
 
 const nonEmpty = (a, fb) => (Array.isArray(a) && a.length ? a : fb)
 
+// Marekebisho ya taarifa za zamani zilizobaki kwenye admin. Hubadilisha thamani ya zamani tu:
+// ofisi ikisahihisha kwenye /admin, taarifa ya admin ndiyo hutumika.
+const currentSacraments = (list) =>
+  nonEmpty(list, []).some((x) => ['Ndoa', 'Mazishi'].includes(x.title)) ? S.sacraments : nonEmpty(list, S.sacraments)
+
+const MIDWEEK = S.services.find((x) => x.name === 'Ibada ya Katikati ya Wiki')
+const serviceTime = (x) => (x.name === MIDWEEK.name && x.time_label === '18:30am' ? MIDWEEK.time : x.time_label)
+
 function normalize(d) {
   const s = d.settings || {}
   return {
@@ -62,7 +70,7 @@ function normalize(d) {
     pastorWelcome: s.pastorWelcome || { ...S.pastorWelcome, photo: null },
     beliefs: s.beliefs || S.beliefs,
     values: nonEmpty(s.values, S.values),
-    sacraments: nonEmpty(s.sacraments, S.sacraments),
+    sacraments: currentSacraments(s.sacraments),
     involveOptions: nonEmpty(s.involveOptions, S.involveOptions),
     givingPurposes: nonEmpty(s.givingPurposes, S.givingPurposes),
     givingInPerson: s.givingInPerson || S.givingInPerson,
@@ -73,7 +81,7 @@ function normalize(d) {
     homepage: s.homepage || {},
 
     services: nonEmpty(d.services, []).map((x) => ({
-      day: x.day, name: x.name, time: x.time_label, note: x.note,
+      day: x.day, name: x.name, time: serviceTime(x), note: x.note,
     })),
     departments: nonEmpty(d.departments, []).map((x) => ({
       slug: x.slug, name: x.name, kind: x.kind || 'ministry', leader: x.leader, meets: x.meets,

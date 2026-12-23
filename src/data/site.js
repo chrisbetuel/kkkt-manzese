@@ -91,7 +91,7 @@ export const services = [
   {
     day: 'Jumatano',
     name: 'Ibada ya Katikati ya Wiki',
-    time: '[JAZA saa] jioni',
+    time: 'Saa 12:00 jioni – 1:30 usiku',
     note: 'Maombi na Neno',
   },
   {
@@ -103,10 +103,17 @@ export const services = [
 ]
 
 export const sacraments = [
-  { title: 'Ubatizo', text: 'Watoto na watu wazima, baada ya maandalizi.' },
-  { title: 'Ushirika Mtakatifu', text: 'Kila Jumapili ya [JAZA] na sikukuu za kanisa.' },
-  { title: 'Ndoa', text: 'Mafunzo ya ndoa kabla ya harusi kanisani.' },
-  { title: 'Mazishi', text: 'Huduma ya faraja kwa familia zilizofiwa.' },
+  { title: 'Ubatizo Mtakatifu', text: 'Watoto na watu wazima, baada ya maandalizi.' },
+  { title: 'Sakramenti ya Meza ya Bwana', text: 'Mwili na damu ya Bwana wetu Yesu Kristo, kwa mkate na divai.' },
+]
+
+// Miradi ya kudumu ya usharika (huonyeshwa kwenye /miradi, juu ya miradi ya maendeleo kutoka kwenye admin)
+export const parishProjects = [
+  { icon: 'parking', sw: 'Kulaza Magari', en: 'Vehicle Parking', textSw: 'Maegesho ya kulaza magari.', textEn: 'Overnight parking for vehicles.' },
+  { icon: 'home', sw: 'Upangishaji wa Nyumba na Viwanja', en: 'House and Plot Rentals', textSw: 'Nyumba na viwanja vya kupangisha.', textEn: 'Houses and plots available to rent.' },
+  { icon: 'school', sw: 'Shule ya Awali', en: 'Nursery School', textSw: 'Elimu ya awali kwa watoto.', textEn: 'Early education for children.' },
+  { icon: 'water', sw: 'Kuuza Maji', en: 'Water Sales', textSw: 'Huduma ya kuuza maji.', textEn: 'Water for sale.' },
+  { icon: 'tailoring', sw: 'Ushonaji', en: 'Tailoring', textSw: 'Huduma ya ushonaji wa nguo.', textEn: 'Clothing and tailoring services.' },
 ]
 
 export const leadership = {

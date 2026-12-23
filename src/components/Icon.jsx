@@ -54,6 +54,10 @@ import {
   FileText,
   Settings,
   Wallet,
+  SquareParking,
+  House,
+  Droplets,
+  Scissors,
   Map as MapIcon,
 } from 'lucide-react'
 
@@ -115,6 +119,10 @@ const map = {
   settings: Settings,
   wallet: Wallet,
   map: MapIcon,
+  parking: SquareParking,
+  home: House,
+  water: Droplets,
+  tailoring: Scissors,
 }
 
 // Aikoni za mitandao ya kijamii (Lucide haina tena alama za bidhaa)

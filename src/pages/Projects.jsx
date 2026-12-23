@@ -1,10 +1,11 @@
 import { Link, useParams } from 'react-router-dom'
-import { Section } from '../components/Section.jsx'
+import { Section, SectionTitle } from '../components/Section.jsx'
 import { PageIntro, Loading, Empty, BackLink, Badge } from '../components/ui.jsx'
 import Icon from '../components/Icon.jsx'
 import { useApi } from '../lib/api.js'
 import { useLang, useMeta } from '../lib/prefs.jsx'
 import { fmtDate, money } from '../lib/format.js'
+import { parishProjects } from '../data/site.js'
 
 function Progress({ value, label }) {
   return (
@@ -17,17 +18,29 @@ function Progress({ value, label }) {
 
 export default function Projects() {
   const { t } = useLang()
-  const { data, loading } = useApi('/projects')
-  useMeta(t('Miradi ya Maendeleo', 'Church Projects'))
+  const { data } = useApi('/projects')
+  useMeta(t('Miradi ya Usharika', 'Parish Projects'))
   return (
     <>
       <PageIntro crumbs={[t('Miradi', 'Projects')]} eyebrow={t('Maendeleo ya Usharika', 'Church Development')}
-        title={t('Miradi ya maendeleo ya kanisa', 'Church development projects')}
-        intro={t('Taarifa za maendeleo ya miradi kwa uwazi. Taarifa za fedha huonyeshwa pale uongozi ulipoidhinisha.', 'Transparent progress updates. Financial figures are shown where church leadership has approved them.')} />
+        title={t('Miradi ya usharika', 'Parish projects')}
+        intro={t('Miradi na huduma zinazoendeshwa na usharika wetu. Wasiliana na ofisi ya kanisa kwa maelezo zaidi.', 'Projects and services run by our parish. Contact the church office for more information.')}>
+        <Link to="/wasiliana" className="btn-primary mt-6">{t('Wasiliana nasi', 'Contact us')}</Link>
+      </PageIntro>
       <Section tint="white" className="!pt-0">
-        {loading ? <Loading /> : !data?.length ? (
-          <Empty icon="building" title={t('Hakuna miradi iliyochapishwa bado', 'No projects published yet')} />
-        ) : (
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {parishProjects.map((p) => (
+            <li key={p.sw} className="rounded-2xl border border-line bg-white p-6">
+              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-parchment text-gold-700"><Icon name={p.icon} className="h-6 w-6" /></span>
+              <h2 className="mt-4 text-lg font-bold">{t(p.sw, p.en)}</h2>
+              <p className="mt-1 text-sm text-soft">{t(p.textSw, p.textEn)}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+      {data?.length > 0 && (
+        <Section tint="cream">
+          <SectionTitle eyebrow={t('Maendeleo', 'Development')} title={t('Miradi ya maendeleo', 'Development projects')} />
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {data.map((p) => (
               <Link key={p.slug} to={`/miradi/${p.slug}`} className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition-shadow hover:shadow-card">
@@ -44,8 +57,8 @@ export default function Projects() {
               </Link>
             ))}
           </div>
-        )}
-      </Section>
+        </Section>
+      )}
     </>
   )
 }
