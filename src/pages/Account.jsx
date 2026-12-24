@@ -26,16 +26,16 @@ function SignIn() {
   const [mode, setMode] = useState('login')
   return (
     <>
-      <PageIntro crumbs={[t('Akaunti', 'Account')]} eyebrow={t('Washirika', 'Members')} title={t('Akaunti ya mshirika', 'Member account')}
+      <PageIntro image="mchungaji-madhabahu" crumbs={[t('Akaunti', 'Account')]} eyebrow={t('Washirika', 'Members')} title={t('Akaunti ya mshirika', 'Member account')}
         intro={t('Ona wasifu wako, kadi ya uanachama, jumuiya na huduma zako, matangazo na matukio uliyojisajili.', 'See your profile, membership card, fellowship and ministries, announcements and event registrations.')} />
-      <Section tint="white" className="!pt-0">
+      <Section tint="white" className="!pt-10 sm:!pt-14">
         <div className="mx-auto max-w-md">
           <Tabs value={mode} onChange={setMode} tabs={[
             { value: 'login', label: t('Ingia', 'Sign in') },
             { value: 'activate', label: t('Fungua akaunti', 'Activate account') },
             { value: 'reset', label: t('Umesahau nenosiri?', 'Forgot password?') },
           ]} />
-          <div className="mt-6 rounded-3xl border border-line bg-white p-6 shadow-soft">
+          <div className="mt-6 glass rounded-3xl p-6 shadow-soft">
             {mode === 'login' && <LoginForm />}
             {mode === 'activate' && <ActivateForm />}
             {mode === 'reset' && <ResetForm onDone={() => setMode('login')} />}
@@ -181,16 +181,16 @@ function Dashboard() {
 
   return (
     <>
-      <PageIntro crumbs={[t('Akaunti', 'Account')]} eyebrow={t('Karibu', 'Welcome')} title={p.fullName}>
+      <PageIntro image="mchungaji-madhabahu" crumbs={[t('Akaunti', 'Account')]} eyebrow={t('Karibu', 'Welcome')} title={p.fullName}>
         <div className="mt-4 flex flex-wrap items-center gap-2">
           <Badge tone={p.status === 'approved' ? 'green' : 'gold'}>{p.statusLabel}</Badge>
           <Badge tone="navy">{p.reference}</Badge>
-          <button type="button" onClick={logout} className="ml-auto inline-flex items-center gap-1.5 text-sm font-semibold text-ink/70 hover:text-ink">
+          <button type="button" onClick={logout} className="ml-auto inline-flex items-center gap-1.5 text-sm font-semibold text-white/80 hover:text-white">
             <Icon name="logout" className="h-4 w-4" /> {t('Toka', 'Sign out')}
           </button>
         </div>
       </PageIntro>
-      <Section tint="white" className="!pt-0">
+      <Section tint="white" className="!pt-10 sm:!pt-14">
         <Tabs tabs={tabs} value={tab} onChange={setTab} />
         <div className="mt-6">
           {tab === 'home' && <Overview p={p} />}
@@ -325,7 +325,7 @@ function ProfileForm({ p, onSaved }) {
         </label>
       </div>
       <div>
-        <dl className="mb-6 grid gap-3 rounded-2xl border border-line bg-cream p-4 text-sm sm:grid-cols-3">
+        <dl className="mb-6 grid gap-3 glass rounded-2xl p-4 text-sm sm:grid-cols-3">
           <div><dt className="text-soft">{t('Simu kuu', 'Main phone')}</dt><dd className="font-semibold">{p.phone}</dd></div>
           <div><dt className="text-soft">{t('Tarehe ya kuzaliwa', 'Date of birth')}</dt><dd className="font-semibold">{fmtDate(p.dateOfBirth)}</dd></div>
           <div><dt className="text-soft">{t('Ubatizo', 'Baptism')}</dt><dd className="font-semibold">{p.isBaptized ? `${t('Ndiyo', 'Yes')}${p.baptismYear ? ` (${p.baptismYear})` : ''}` : t('Hapana', 'No')}</dd></div>
@@ -383,7 +383,7 @@ function Notices({ notes, p, onSaved }) {
     <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
       <div>
         {!notes?.items?.length ? <Empty icon="bell" title={t('Hakuna arifa', 'No notifications')} /> : (
-          <ul className="divide-y divide-line rounded-2xl border border-line bg-white">
+          <ul className="divide-y divide-line glass rounded-2xl">
             {notes.items.map((n) => (
               <li key={n.id} className={`px-4 py-3 ${n.read ? '' : 'bg-parchment/60'}`}>
                 <p className="text-[12px] text-soft">{fmtDate(n.at, { lang })}</p>

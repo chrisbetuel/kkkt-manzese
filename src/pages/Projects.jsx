@@ -22,16 +22,16 @@ export default function Projects() {
   useMeta(t('Miradi ya Usharika', 'Parish Projects'))
   return (
     <>
-      <PageIntro crumbs={[t('Miradi', 'Projects')]} eyebrow={t('Maendeleo ya Usharika', 'Church Development')}
+      <PageIntro image="washirika" crumbs={[t('Miradi', 'Projects')]} eyebrow={t('Maendeleo ya Usharika', 'Church Development')}
         title={t('Miradi ya usharika', 'Parish projects')}
         intro={t('Miradi na huduma zinazoendeshwa na usharika wetu. Wasiliana na ofisi ya kanisa kwa maelezo zaidi.', 'Projects and services run by our parish. Contact the church office for more information.')}>
-        <Link to="/wasiliana" className="btn-primary mt-6">{t('Wasiliana nasi', 'Contact us')}</Link>
+        <Link to="/wasiliana" className="btn-gold mt-6">{t('Wasiliana nasi', 'Contact us')}</Link>
       </PageIntro>
-      <Section tint="white" className="!pt-0">
+      <Section tint="white" className="!pt-10 sm:!pt-14">
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {parishProjects.map((p) => (
-            <li key={p.sw} className="rounded-2xl border border-line bg-white p-6">
-              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-parchment text-gold-700"><Icon name={p.icon} className="h-6 w-6" /></span>
+            <li key={p.sw} className="lift glass rounded-2xl p-6">
+              <span className="icon-tile h-12 w-12 rounded-xl"><Icon name={p.icon} className="h-6 w-6" /></span>
               <h2 className="mt-4 text-lg font-bold">{t(p.sw, p.en)}</h2>
               <p className="mt-1 text-sm text-soft">{t(p.textSw, p.textEn)}</p>
             </li>
@@ -43,8 +43,8 @@ export default function Projects() {
           <SectionTitle eyebrow={t('Maendeleo', 'Development')} title={t('Miradi ya maendeleo', 'Development projects')} />
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {data.map((p) => (
-              <Link key={p.slug} to={`/miradi/${p.slug}`} className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition-shadow hover:shadow-card">
-                <div className="aspect-[16/10] bg-parchment">{p.cover && <img src={p.cover} alt="" loading="lazy" className="h-full w-full object-cover" />}</div>
+              <Link key={p.slug} to={`/miradi/${p.slug}`} className="glass lift group flex flex-col overflow-hidden rounded-2xl">
+                <div className="aspect-[16/10] overflow-hidden bg-parchment">{p.cover && <img src={p.cover} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />}</div>
                 <div className="flex flex-1 flex-col gap-3 p-5">
                   <Badge tone="navy">{p.statusLabel}</Badge>
                   <h2 className="text-lg font-bold group-hover:text-gold-700">{p.title}</h2>
@@ -74,8 +74,8 @@ export function ProjectDetail() {
 
   return (
     <>
-      <PageIntro crumbs={[t('Miradi', 'Projects'), p.title]} eyebrow={p.statusLabel} title={p.title} intro={p.summary} />
-      <Section tint="white" className="!pt-0">
+      <PageIntro image="washirika" crumbs={[t('Miradi', 'Projects'), p.title]} eyebrow={p.statusLabel} title={p.title} intro={p.summary} />
+      <Section tint="white" className="!pt-10 sm:!pt-14">
         <div className="grid gap-8 lg:grid-cols-[1.6fr_1fr]">
           <div>
             {p.cover && <img src={p.cover} alt="" className="mb-6 aspect-[16/9] w-full rounded-3xl object-cover" />}
@@ -96,7 +96,7 @@ export function ProjectDetail() {
             )}
           </div>
           <aside className="space-y-5">
-            <div className="space-y-4 rounded-3xl border border-line bg-cream p-5">
+            <div className="space-y-4 glass rounded-3xl p-5">
               <Progress value={p.progress} label={t('Hatua zilizokamilika', 'Milestones completed')} />
               {p.financials && (
                 <dl className="grid grid-cols-2 gap-3 text-sm">

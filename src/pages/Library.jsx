@@ -24,12 +24,13 @@ export default function Library() {
   return (
     <>
       <PageIntro
+        image="mahubiri-mimbari"
         crumbs={[education ? t('Elimu ya Kikristo', 'Christian Education') : t('Maktaba', 'Library')]}
         eyebrow={education ? t('Ufuasi', 'Discipleship') : t('Maktaba ya Kidijitali', 'Digital Library')}
         title={education ? t('Elimu ya Kikristo kwa kila hatua', 'Christian education for every stage') : t('Vitabu, nyaraka na mafunzo', 'Books, documents and study materials')}
         intro={t('Ni maudhui yaliyoidhinishwa na usharika na yenye ruhusa ya kuchapishwa pekee.', 'Only content approved by the parish and cleared for publication.')}
       />
-      <Section tint="white" className="!pt-0">
+      <Section tint="white" className="!pt-10 sm:!pt-14">
         <div className="mb-6 space-y-3">
           <label className="relative block max-w-md">
             <span className="sr-only">{t('Tafuta', 'Search')}</span>
@@ -86,8 +87,8 @@ export function LibraryDetail() {
   const locked = i.membersOnly && !user
   return (
     <>
-      <PageIntro crumbs={[t('Maktaba', 'Library'), i.title]} eyebrow={i.categoryLabel || i.typeLabel} title={i.title} intro={i.author} />
-      <Section tint="white" className="!pt-0">
+      <PageIntro image="mahubiri-mimbari" crumbs={[t('Maktaba', 'Library'), i.title]} eyebrow={i.categoryLabel || i.typeLabel} title={i.title} intro={i.author} />
+      <Section tint="white" className="!pt-10 sm:!pt-14">
         <div className="grid gap-8 md:grid-cols-[220px_1fr]">
           <div className="flex aspect-[3/4] items-center justify-center overflow-hidden rounded-2xl bg-parchment text-gold-700">
             {i.cover ? <img src={i.cover} alt="" className="h-full w-full object-cover" /> : <Icon name="file" className="h-12 w-12" />}

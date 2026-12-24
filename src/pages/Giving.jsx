@@ -18,7 +18,7 @@ function CopyRow({ label, value }) {
   return (
     <div className="flex items-center justify-between gap-3 border-t border-ink/10 pt-3">
       <div className="min-w-0">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink/45">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink/60">
           {label}
         </p>
         <p className="truncate text-sm font-medium text-ink">{value}</p>
@@ -42,6 +42,7 @@ export default function Giving() {
         eyebrow="Sadaka, Zaka na Michango"
         title="Toa kwa moyo wa shukrani"
         subtitle="&ldquo;Mungu humpenda yeye atoaye kwa moyo wa ukunjufu.&rdquo; — 2 Wakorintho 9:7"
+        image="ubatizo-familia"
       />
 
       <Section tint="cream">
@@ -50,7 +51,7 @@ export default function Giving() {
           {givingMethods.map((m) => (
             <div key={m.name} className="card flex flex-col gap-4">
               <div className="flex items-center gap-4">
-                <span className="rounded-2xl flex h-12 w-12 shrink-0 items-center justify-center bg-navy-900 text-gold-400">
+                <span className="icon-tile h-12 w-12 rounded-2xl">
                   <Icon name={m.icon} className="h-6 w-6" />
                 </span>
                 <div>
@@ -66,7 +67,7 @@ export default function Giving() {
           ))}
         </div>
 
-        <div className="rounded-2xl mt-8 flex items-start gap-4 border border-ink/12 bg-white/60 p-6">
+        <div className="glass rounded-2xl mt-8 flex items-start gap-4 p-6">
           <Icon name="hand" className="h-6 w-6 shrink-0 text-gold-600" />
           <p className="text-sm leading-relaxed text-ink/70">{givingInPerson}</p>
         </div>
@@ -76,7 +77,7 @@ export default function Giving() {
         <SectionTitle eyebrow="Matumizi" title="Michango yako inasaidia nini" />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {givingPurposes.map((p) => (
-            <div key={p.title} className="rounded-2xl border border-ink/12 bg-cream p-6">
+            <div key={p.title} className="glass rounded-2xl p-6">
               <h3 className="font-display text-lg font-bold text-ink">
                 {p.title}
               </h3>
@@ -84,7 +85,7 @@ export default function Giving() {
             </div>
           ))}
         </div>
-        <div className="mt-10 flex items-center gap-4 bg-parchment p-6">
+        <div className="glass-gold mt-10 flex items-center gap-4 rounded-2xl p-6">
           <Icon name="shield" className="h-6 w-6 shrink-0 text-gold-600" />
           <p className="text-sm text-ink/75">
             <strong className="font-semibold text-ink">Uwazi:</strong> Kwa risiti au

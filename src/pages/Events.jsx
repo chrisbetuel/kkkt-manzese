@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { Section } from '../components/Section.jsx'
 import { PageIntro, Loading, Empty, Tabs, Badge } from '../components/ui.jsx'
 import Icon from '../components/Icon.jsx'
+import { isPlaceholder } from '../content.jsx'
 import { useApi } from '../lib/api.js'
 import { useLang, useMeta } from '../lib/prefs.jsx'
 import { fmtDate, fmtTime, monthName } from '../lib/format.js'
@@ -31,12 +32,13 @@ export default function Events() {
   return (
     <>
       <PageIntro
+        image="ubatizo-familia"
         crumbs={[t('Matukio', 'Events')]}
         eyebrow={t('Matukio', 'Events')}
         title={t('Matukio na kalenda ya usharika', 'Church events & calendar')}
         intro={t('Ibada maalum, semina, mikutano na sherehe. Jisajili pale inapohitajika na uongeze kwenye kalenda yako.', 'Special services, seminars, meetings and celebrations. Register where needed and add to your calendar.')}
       />
-      <Section tint="white" className="!pt-0">
+      <Section tint="white" className="!pt-10 sm:!pt-14">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Tabs
             value={view}
@@ -56,7 +58,7 @@ export default function Events() {
         </div>
 
         {view === 'calendar' && (
-          <div className="mt-6 flex items-center justify-between rounded-2xl border border-line bg-cream px-3 py-2">
+          <div className="mt-6 flex items-center justify-between glass rounded-2xl px-3 py-2">
             <button type="button" className="rounded-full p-2 hover:bg-white" aria-label={t('Mwezi uliopita', 'Previous month')}
               onClick={() => setCursor(({ y, m }) => (m === 0 ? { y: y - 1, m: 11 } : { y, m: m - 1 }))}>
               <Icon name="back" className="h-5 w-5" />
@@ -91,9 +93,9 @@ export default function Events() {
 
 export function EventCard({ e, photo }) {
   const { t, lang } = useLang()
-  const when = e.startsAt ? `${fmtDate(e.startsAt, { lang })} · ${fmtTime(e.startsAt)}` : [e.dateLabel, e.timeLabel].filter(Boolean).join(' · ')
+  const when = e.startsAt ? `${fmtDate(e.startsAt, { lang })} · ${fmtTime(e.startsAt)}` : [e.dateLabel, e.timeLabel].filter((v) => v && !isPlaceholder(v)).join(' · ')
   return (
-    <Link to={`/matukio/${e.slug}`} className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition-shadow hover:shadow-card">
+    <Link to={`/matukio/${e.slug}`} className="glass lift group flex flex-col overflow-hidden rounded-2xl">
       <div className="relative aspect-[16/10] overflow-hidden bg-parchment">
         {photo && <img src={photo} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />}
         {e.tag && <span className="absolute left-3 top-3 rounded-full bg-ink px-2.5 py-1 text-[11px] font-semibold text-white">{e.tag}</span>}
@@ -139,10 +141,10 @@ function MonthGrid({ y, m, events }) {
 
   return (
     <>
-      <div className="grid grid-cols-7 gap-1 text-center text-[11px] font-bold uppercase tracking-wide text-soft" aria-hidden>
+      <div data-no-reveal className="grid grid-cols-7 gap-1 text-center text-[11px] font-bold uppercase tracking-wide text-soft" aria-hidden>
         {heads.map((h) => <div key={h} className="py-2">{h}</div>)}
       </div>
-      <div className="grid grid-cols-7 gap-1">
+      <div data-no-reveal className="grid grid-cols-7 gap-1">
         {Array.from({ length: offset }).map((_, i) => <div key={`e${i}`} />)}
         {Array.from({ length: days }).map((_, i) => {
           const day = i + 1

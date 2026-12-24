@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom'
 import { Section } from '../components/Section.jsx'
 import { PageIntro, Loading, Empty, BackLink, Input, ErrorNote, SuccessNote, Badge } from '../components/ui.jsx'
 import Icon from '../components/Icon.jsx'
+import { isPlaceholder } from '../content.jsx'
 import { apiFetch, apiUrl, errorText, useApi } from '../lib/api.js'
 import { useAuth, useLang, useMeta } from '../lib/prefs.jsx'
 import { currentEvent, ministryName } from '../lib/corrections.js'
@@ -25,7 +26,7 @@ export default function EventDetail() {
 
   const when = e.startsAt
     ? `${fmtDate(e.startsAt, { lang, weekday: true })} · ${fmtTime(e.startsAt)}${e.endsAt ? ` – ${fmtTime(e.endsAt)}` : ''}`
-    : [e.dateLabel, e.timeLabel].filter(Boolean).join(' · ')
+    : [e.dateLabel, e.timeLabel].filter((v) => v && !isPlaceholder(v)).join(' · ')
   const gcal = googleCalendarUrl({ title: e.title, startsAt: e.startsAt, endsAt: e.endsAt, location: e.location, details: window.location.href })
 
   async function register(ev) {
@@ -45,8 +46,8 @@ export default function EventDetail() {
 
   return (
     <>
-      <PageIntro crumbs={[t('Matukio', 'Events'), e.title]} eyebrow={e.tag || t('Tukio', 'Event')} title={e.title} />
-      <Section tint="white" className="!pt-0">
+      <PageIntro image="ubatizo-familia" crumbs={[t('Matukio', 'Events'), e.title]} eyebrow={e.tag || t('Tukio', 'Event')} title={e.title} />
+      <Section tint="white" className="!pt-10 sm:!pt-14">
         <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr]">
           <div>
             {e.image && <img src={e.image} alt="" className="mb-6 aspect-[16/9] w-full rounded-3xl object-cover" />}
@@ -61,7 +62,7 @@ export default function EventDetail() {
 
           <aside className="space-y-3">
             {e.requiresRegistration && (
-              <div className="rounded-3xl border border-line bg-cream p-5">
+              <div className="glass rounded-3xl p-5">
                 <h2 className="text-lg font-extrabold">{t('Jisajili kwa tukio hili', 'Register for this event')}</h2>
                 {e.capacity && <p className="mt-1 text-sm text-soft">{t(`Nafasi: ${e.capacity}`, `Capacity: ${e.capacity}`)}</p>}
                 {msg.ok ? (

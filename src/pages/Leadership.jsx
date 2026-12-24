@@ -56,11 +56,11 @@ function Avatar({ src, name, className = '', onView }) {
   const clean = /JAZA/i.test(name || '') ? '' : name || ''
   const initial = clean.trim().replace(/[^\p{L}]/gu, '')[0]
   return (
-    <div className={`flex items-center justify-center bg-navy-950 ${className}`}>
+    <div className={`flex items-center justify-center bg-[radial-gradient(circle_at_70%_15%,rgba(200,145,40,0.35),transparent_55%),linear-gradient(145deg,#1d3156,#091830)] ${className}`}>
       {initial ? (
-        <span className="font-display text-4xl font-bold uppercase text-gold-400/60">{initial}</span>
+        <span className="font-display text-4xl font-bold uppercase text-gold-300/80">{initial}</span>
       ) : (
-        <Icon name="user" className="h-2/5 w-2/5 text-gold-400/40" />
+        <Icon name="user" className="h-2/5 w-2/5 text-gold-300/60" />
       )}
     </div>
   )
@@ -69,7 +69,7 @@ function Avatar({ src, name, className = '', onView }) {
 /** Kadi moja ya kiongozi: picha, nafasi, jina, majukumu na mawasiliano. */
 function LeaderCard({ person: p, onView }) {
   return (
-    <li className="flex flex-col overflow-hidden rounded-2xl border border-line bg-white">
+    <li className="lift glass flex flex-col overflow-hidden rounded-2xl">
       <Avatar
         src={p.photo}
         name={p.name}
@@ -98,9 +98,9 @@ function LeaderGrid({ people, onView }) {
 /** Safu moja ya muundo wa uongozi: ngazi, chombo na nafasi zake. */
 function StructureColumn({ no, icon, title, text, href, people = [], children }) {
   return (
-    <div className="rounded-3xl border border-line bg-white p-6 md:p-5 lg:p-7">
+    <div className="glass lift rounded-3xl p-6 md:p-5 lg:p-7">
       <div className="flex items-center justify-between">
-        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-navy-950 text-gold-300"><Icon name={icon} className="h-5 w-5" /></span>
+        <span className="icon-tile h-11 w-11 rounded-xl"><Icon name={icon} className="h-5 w-5" /></span>
         <span aria-hidden className="font-display text-3xl font-extrabold text-gold-300">{no}</span>
       </div>
       <h3 className="mt-4 text-xl font-extrabold"><a href={href} className="hover:text-gold-700">{title}</a></h3>
@@ -137,7 +137,7 @@ export default function Leadership() {
         intro="Uongozi wa usharika una ngazi kuu tatu: Ofisi Kuu, Baraza la Wazee na Kamati Tendaji."
       />
 
-      <Section tint="cream" className="!py-12 sm:!py-16">
+      <Section tint="cream" className="!py-10 sm:!py-14">
         <h2 className="mb-6 text-2xl font-extrabold">Muundo wa uongozi</h2>
         <div className="grid gap-5 md:grid-cols-3">
           <StructureColumn no="1" icon="building" title="Ofisi Kuu" text="Watumishi wa kanisa" href="#ofisi-kuu" people={office} />
@@ -164,7 +164,7 @@ export default function Leadership() {
         {committees.length > 0 ? (
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {committees.map((c) => (
-              <li key={c.name} className="flex items-center gap-4 rounded-2xl border border-line bg-cream p-4">
+              <li key={c.name} className="flex items-center gap-4 glass rounded-2xl p-4">
                 <Avatar
                   src={c.photo}
                   name={c.chairperson}
@@ -180,7 +180,7 @@ export default function Leadership() {
             ))}
           </ul>
         ) : (
-          <p className="rounded-2xl border border-line bg-cream p-6 text-[15px] text-soft">{COMMITTEE_EMPTY}</p>
+          <p className="glass rounded-2xl p-6 text-[15px] text-soft">{COMMITTEE_EMPTY}</p>
         )}
       </Section>
 

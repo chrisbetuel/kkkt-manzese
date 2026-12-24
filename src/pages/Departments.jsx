@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import PageHeader from '../components/PageHeader.jsx'
-import { Section, SectionTitle } from '../components/Section.jsx'
+import { Section } from '../components/Section.jsx'
 import Icon from '../components/Icon.jsx'
 import { useSite } from '../content.jsx'
 
@@ -13,20 +13,23 @@ export default function Departments() {
         eyebrow="Idara na Vikundi"
         title="Vikundi vinavyohudumia kila rika"
         subtitle="Chagua kinachokufaa na ujiunge."
-        image="https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=1600&q=75"
+        image="mchungaji-madhabahu"
       />
 
       <Section tint="cream">
         <div className="space-y-6">
           {departments.length === 0 && (
-            <p className="rounded-2xl border border-line bg-white p-6 text-sm text-soft">Orodha ya huduma inapakia…</p>
+            <div role="status" aria-busy="true" className="space-y-6">
+              <span className="sr-only">Orodha ya huduma inapakia…</span>
+              {/* nafasi ya kadi, ili ukurasa usiruke orodha ikifika */}
+              {[0, 1, 2, 3, 4, 5].map((n) => <div key={n} className="glass h-64 animate-pulse rounded-3xl md:h-40" />)}
+            </div>
           )}
-          {departments.map((d, i) => (
+          {departments.map((d) => (
             <div
               key={d.slug}
-              className={`grid gap-6 rounded-3xl border border-navy-100 bg-white p-6 md:grid-cols-[auto_1fr] md:p-8 ${
-                i % 2 ? '' : ''
-              }`}
+              data-reveal
+              className="lift glass grid gap-6 rounded-3xl p-6 md:grid-cols-[auto_1fr] md:p-8"
             >
               <div
                 className={`flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br ${d.color} text-white`}
@@ -59,14 +62,14 @@ export default function Departments() {
           ))}
         </div>
 
-        <div className="mt-12 rounded-3xl bg-navy-950 p-10 text-center text-cream">
+        <div className="panel-navy mt-10 rounded-3xl p-7 sm:p-10 text-center text-cream">
           <h3 className="text-2xl font-bold text-white">Unataka kujiunga?</h3>
           <p className="mx-auto mt-3 max-w-lg text-navy-200">
             Jaza fomu ya kujiunga na kwaya au timu ya huduma, au ongea na kiongozi
             wa idara husika baada ya ibada.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Link to="/jiunge" className="btn-primary">
+            <Link to="/jiunge" className="btn-gold">
               Jiunge na Kikundi
             </Link>
             <Link to="/kujitolea" className="btn-outline">

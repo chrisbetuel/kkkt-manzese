@@ -12,8 +12,8 @@ function VerseCard({ d, compact = false }) {
   const { t, lang } = useLang()
   if (!d) return null
   return (
-    <figure className="relative overflow-hidden rounded-3xl bg-navy-950 p-6 text-white shadow-card sm:p-8">
-      <div aria-hidden className="absolute -right-12 -top-12 h-40 w-40 rounded-full bg-gold-500/20 blur-2xl" />
+    <figure className="panel-navy relative overflow-hidden rounded-3xl p-6 text-white sm:p-8">
+      <div aria-hidden className="glow glow-gold -right-16 -top-16 h-64 w-64" />
       <p className="relative text-[11px] font-bold uppercase tracking-[0.22em] text-gold-300">
         {d.isToday === false ? fmtDate(d.date, { lang }) : t('Neno la Leo', 'Today’s Word')}
       </p>
@@ -38,13 +38,14 @@ export function LiveAndWord() {
   const hasVerse = verse && verse.verseText
 
   return (
-    <section className="bg-white pb-6 pt-2">
+    <section className="tint-light pb-4 pt-10 sm:pt-14">
       <div className={`container-x grid gap-4 ${hasVerse ? 'lg:grid-cols-[1fr_1.3fr]' : ''}`}>
         <Link
           to="/tazama"
-          className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-line bg-gradient-to-br from-parchment to-white p-6 shadow-soft sm:p-8"
+          className="glass lift group relative flex flex-col justify-between overflow-hidden rounded-3xl p-6 sm:p-8"
         >
-          <div className="flex items-center gap-2">
+          <Icon aria-hidden name="live" strokeWidth={1} className="pointer-events-none absolute -bottom-10 -right-6 h-56 w-56 text-gold-500/15" />
+          <div className="relative flex items-center gap-2">
             {live?.isLive ? (
               <Badge tone="red"><span className="h-2 w-2 animate-pulse rounded-full bg-red-600" />{t('HEWANI SASA', 'LIVE NOW')}</Badge>
             ) : (
@@ -80,9 +81,9 @@ export function Welcome() {
   const { pastorWelcome } = useSite()
   if (!pastorWelcome?.message) return null
   return (
-    <Section tint="white" className="!py-12 sm:!py-16">
-      <figure className="mx-auto grid max-w-4xl gap-6 rounded-3xl border border-line bg-cream p-6 sm:grid-cols-[auto_1fr] sm:p-10">
-        <span className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-full bg-navy-950 text-gold-300">
+    <Section tint="white" className="!py-10 sm:!py-14">
+      <figure data-reveal className="glass mx-auto grid max-w-4xl gap-6 rounded-3xl p-6 sm:grid-cols-[auto_1fr] sm:p-10">
+        <span className="icon-tile h-20 w-20 overflow-hidden rounded-full ring-4 ring-gold-500/20">
           {pastorWelcome.photo ? <img src={pastorWelcome.photo} alt="" className="h-full w-full object-cover" /> : <Icon name="church" className="h-8 w-8" />}
         </span>
         <div>
@@ -109,10 +110,10 @@ export function MinistriesStrip() {
       <SectionTitle eyebrow={t('Huduma', 'Ministries')} title={t('Kuna nafasi yako ya kuhudumu', 'There is a place for you to serve')} />
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {departments.slice(0, 8).map((d) => (
-          <Link key={d.slug} to={`/idara/${d.slug}`} className="group flex items-center gap-3 rounded-2xl border border-line bg-white px-4 py-4 transition-all hover:-translate-y-0.5 hover:shadow-card">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy-950 text-gold-300"><Icon name={d.icon || 'hands'} className="h-5 w-5" /></span>
+          <Link key={d.slug} to={`/idara/${d.slug}`} className="glass lift group flex items-center gap-3 rounded-2xl px-4 py-4">
+            <span className="icon-tile h-10 w-10 rounded-xl"><Icon name={d.icon || 'hands'} className="h-5 w-5" /></span>
             <span className="min-w-0">
-              <span className="block truncate text-[15px] font-bold">{d.name}</span>
+              <span className="block text-[15px] font-bold leading-snug">{d.name}</span>
               {d.meets && <span className="block text-[12px] leading-snug text-soft">{d.meets}</span>}
             </span>
           </Link>
@@ -128,13 +129,13 @@ export function CareAndVisit() {
   return (
     <Section tint="white">
       <div className="grid gap-4 md:grid-cols-2">
-        <Link to="/maombi" className="group rounded-3xl bg-navy-950 p-7 text-white shadow-card sm:p-9">
+        <Link to="/maombi" className="panel-navy lift group rounded-3xl p-7 text-white sm:p-9">
           <Icon name="hands" className="h-8 w-8 text-gold-300" />
           <h2 className="mt-4 text-2xl font-extrabold text-white">{t('Tunaomba pamoja nawe', 'We pray with you')}</h2>
           <p className="mt-2 text-sm text-white/70">{t('Tuma ombi la maombi, omba ushauri wa kichungaji au kutembelewa — kwa faragha.', 'Send a prayer request, ask for pastoral counsel or a visit — in confidence.')}</p>
           <span className="btn-gold mt-6">{t('Omba Maombi', 'Request prayer')}</span>
         </Link>
-        <Link to="/karibu" className="group rounded-3xl border border-line bg-parchment p-7 shadow-soft sm:p-9">
+        <Link to="/karibu" className="glass-gold lift group rounded-3xl p-7 sm:p-9">
           <Icon name="userPlus" className="h-8 w-8 text-gold-700" />
           <h2 className="mt-4 text-2xl font-extrabold">{t('Mgeni? Karibu!', 'New here? Welcome!')}</h2>
           <p className="mt-2 text-sm text-soft">{t('Jaza kadi fupi ya mgeni ili tukufahamu, au jisajili kama mshirika.', 'Fill a short visitor card so we can get to know you, or register as a member.')}</p>
@@ -172,7 +173,7 @@ export function FindUs() {
             src={church.mapEmbed}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            className="h-72 w-full rounded-3xl border border-line sm:h-96"
+            className="h-72 w-full rounded-3xl border border-line bg-navy-100 shadow-card sm:h-96"
           />
         )}
       </div>

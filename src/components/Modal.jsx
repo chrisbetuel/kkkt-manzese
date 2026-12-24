@@ -20,13 +20,13 @@ export default function Modal({ open, onClose, children, size = 'md' }) {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto bg-navy-950/90 p-4 py-8 sm:p-8"
+      className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto bg-navy-950/80 p-4 backdrop-blur-sm py-8 sm:p-8"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
     >
       <div
-        className={`relative my-auto w-full ${max} border border-ink/15 bg-cream shadow-2xl`}
+        className={`pop-in relative my-auto w-full ${max} rounded-3xl border border-ink/15 bg-cream shadow-2xl`}
         onClick={(e) => e.stopPropagation()}
       >
         <button

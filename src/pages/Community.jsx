@@ -18,24 +18,26 @@ export function Jumuiya() {
   useMeta(t('Jumuiya', 'Fellowships'))
   return (
     <>
-      <PageIntro crumbs={[t('Jumuiya', 'Fellowships')]} eyebrow={t('Jumuiya za Usharika', 'Neighbourhood Fellowships')}
+      <PageIntro image="ubatizo-familia" crumbs={[t('Jumuiya', 'Fellowships')]} eyebrow={t('Jumuiya za Usharika', 'Neighbourhood Fellowships')}
         title={t('Kanisa karibu na nyumbani kwako', 'Church close to your home')}
         intro={t('Jumuiya ni vikundi vya washirika wanaoishi eneo moja: wanaabudu, wanasaidiana na kutembeleana. Ofisi ya kanisa itakuunganisha na jumuiya ya eneo lako.', 'Fellowships are groups of members living in the same area who worship, support and visit one another. The church office will connect you with your area’s fellowship.')} />
-      <Section tint="white" className="!pt-0">
+      <Section tint="white" className="!pt-10 sm:!pt-14">
         {loading ? <Loading /> : (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {data.map((j) => (
-              <div key={j.slug} className="card">
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-parchment text-gold-700"><Icon name="users" className="h-5 w-5" /></span>
-                <h2 className="mt-4 text-lg font-bold">{j.name}</h2>
+              <div key={j.slug} className="card flex items-center gap-4">
+                <span className="icon-tile h-11 w-11 rounded-xl"><Icon name="users" className="h-5 w-5" /></span>
+                <div className="min-w-0">
+                <h2 className="text-lg font-bold">{j.name}</h2>
                 {j.area && <p className="mt-1 flex items-center gap-1.5 text-sm text-soft"><Icon name="pin" className="h-4 w-4" />{j.area}</p>}
                 {j.meets && <p className="mt-1 flex items-center gap-1.5 text-sm text-soft"><Icon name="clock" className="h-4 w-4" />{j.meets}</p>}
                 {j.description && <p className="mt-3 text-sm leading-relaxed">{j.description}</p>}
+                </div>
               </div>
             ))}
           </div>
         )}
-        <div className="mt-8 rounded-2xl border border-line bg-cream p-5 text-sm">
+        <div className="mt-8 glass rounded-2xl p-5 text-sm">
           {t('Wewe ni mshirika?', 'Already a member?')} <Link to="/akaunti" className="font-bold underline">{t('Ingia', 'Sign in')}</Link> {t('kuona jumuiya yako na matangazo yake.', 'to see your fellowship and its announcements.')}
         </div>
       </Section>
@@ -56,8 +58,8 @@ export function MinistryDetail() {
 
   return (
     <>
-      <PageIntro crumbs={[t('Huduma', 'Ministries'), d.name]} eyebrow={d.kind === 'choir' ? t('Kwaya', 'Choir') : t('Huduma', 'Ministry')} title={d.name} intro={d.description} />
-      <Section tint="white" className="!pt-0">
+      <PageIntro image="mchungaji-madhabahu" crumbs={[t('Huduma', 'Ministries'), d.name]} eyebrow={d.kind === 'choir' ? t('Kwaya', 'Choir') : t('Huduma', 'Ministry')} title={d.name} intro={d.description} />
+      <Section tint="white" className="!pt-10 sm:!pt-14">
         <div className="grid gap-8 lg:grid-cols-[1.6fr_1fr]">
           <div>
             {d.image && <img src={d.image} alt="" className="mb-6 aspect-[16/9] w-full rounded-3xl object-cover" />}
@@ -68,7 +70,7 @@ export function MinistryDetail() {
               <p className="mt-3 text-sm text-soft">{t('Hakuna matukio yaliyotangazwa kwa sasa.', 'No events announced at the moment.')}</p>
             )}
           </div>
-          <aside className="space-y-3 rounded-3xl border border-line bg-cream p-5">
+          <aside className="space-y-3 glass rounded-3xl p-5">
             {d.meets && <p className="flex items-center gap-2 text-sm"><Icon name="clock" className="h-4 w-4 text-gold-600" />{d.meets}</p>}
             {d.leader && <p className="flex items-center gap-2 text-sm"><Icon name="user" className="h-4 w-4 text-gold-600" />{t('Kiongozi', 'Leader')}: {d.leader}</p>}
             {d.memberCount > 0 && <p className="flex items-center gap-2 text-sm"><Icon name="users" className="h-4 w-4 text-gold-600" />{t(`Wanachama ${d.memberCount}`, `${d.memberCount} members`)}</p>}
@@ -102,14 +104,14 @@ export function Visitor() {
 
   return (
     <>
-      <PageIntro crumbs={[t('Karibu', 'Welcome')]} eyebrow={t('Wageni', 'Visitors')} title={t('Karibu sana! Tungependa kukufahamu', 'Welcome! We’d love to get to know you')}
+      <PageIntro image="washirika" crumbs={[t('Karibu', 'Welcome')]} eyebrow={t('Wageni', 'Visitors')} title={t('Karibu sana! Tungependa kukufahamu', 'Welcome! We’d love to get to know you')}
         intro={t('Jaza kadi hii fupi ya mgeni. Hutapokea ujumbe mwingi — mtu mmoja kutoka usharika atakusalimu tu kama utapenda.', 'Fill in this short visitor card. You won’t be flooded with messages — someone from the parish will greet you only if you wish.')} />
-      <Section tint="white" className="!pt-0">
+      <Section tint="white" className="!pt-10 sm:!pt-14">
         <div className="mx-auto max-w-2xl">
           {state.ok ? (
             <SuccessNote>{t('Asante kwa kutembelea KKKT Manzese! Mungu akubariki.', 'Thank you for visiting KKKT Manzese! God bless you.')}</SuccessNote>
           ) : (
-            <form onSubmit={submit} className="grid gap-4 sm:grid-cols-2">
+            <form onSubmit={submit} className="glass grid gap-4 rounded-3xl p-6 sm:grid-cols-2 sm:p-8">
               <Input label={t('Jina', 'Name')} name="name" required value={f.name} onChange={set('name')} autoComplete="name" />
               <Input label={t('Simu', 'Phone')} name="phone" type="tel" value={f.phone} onChange={set('phone')} autoComplete="tel" />
               <Input label={t('Barua pepe (si lazima)', 'Email (optional)')} name="email" type="email" value={f.email} onChange={set('email')} />
@@ -137,7 +139,7 @@ export function VerifyCard() {
   useMeta(t('Uthibitisho wa Kadi', 'Card Verification'))
   return (
     <Section tint="cream">
-      <div className="mx-auto max-w-md rounded-3xl border border-line bg-white p-8 text-center shadow-card">
+      <div className="mx-auto max-w-md glass rounded-3xl p-8 text-center shadow-card">
         {loading ? <Loading rows={1} /> : data?.valid ? (
           <>
             <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-600"><Icon name="done" className="h-8 w-8" /></span>

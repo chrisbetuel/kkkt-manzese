@@ -90,7 +90,7 @@ export default {
         },
       },
       animation: {
-        kenburns: 'kenburns 4s ease-out both',
+        kenburns: 'kenburns 9s ease-out both',
         'fade-up': 'fade-up 0.6s ease-out both',
         'soft-pulse': 'soft-pulse 2.6s ease-out infinite',
         float: 'float 5s ease-in-out infinite',

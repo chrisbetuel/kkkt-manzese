@@ -12,7 +12,7 @@ export default function About() {
         eyebrow="Kuhusu Sisi"
         title="Historia, Dira, Dhamira na Imani"
         subtitle="Fahamu safari ya Usharika wa KKKT Manzese na misingi inayoiongoza."
-        image="https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=1600&q=75"
+        image="washirika"
       />
 
       {/* History */}
@@ -32,9 +32,9 @@ export default function About() {
             ].filter(([, , val]) => val).map(([icon, label, val]) => (
               <div
                 key={label}
-                className="flex items-center gap-4 rounded-2xl border border-navy-100 bg-white p-5"
+                className="flex items-center gap-4 glass rounded-2xl p-5"
               >
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy-900 text-gold-400">
+                <span className="icon-tile h-12 w-12 rounded-xl">
                   <Icon name={icon} className="h-6 w-6" />
                 </span>
                 <div>
@@ -54,12 +54,12 @@ export default function About() {
       {/* Vision & Mission */}
       <Section tint="white">
         <div className="grid gap-6 md:grid-cols-2">
-          <div className="rounded-3xl bg-navy-950 p-8 text-cream md:p-10">
+          <div className="panel-navy lift rounded-3xl p-8 text-cream md:p-10">
             <Icon name="spark" className="h-9 w-9 text-gold-400" />
             <h3 className="mt-4 text-2xl font-bold text-white">Dira (Vision)</h3>
             <p className="mt-3 leading-relaxed text-navy-200">{beliefs.vision}</p>
           </div>
-          <div className="rounded-3xl border border-gold-200 bg-parchment p-8 md:p-10">
+          <div className="glass-gold lift rounded-3xl p-8 md:p-10">
             <Icon name="heart" className="h-9 w-9 text-gold-700" />
             <h3 className="mt-4 text-2xl font-bold text-navy-900">
               Dhamira (Mission)
@@ -73,7 +73,7 @@ export default function About() {
       <Section tint="cream">
         <div className="grid gap-12 lg:grid-cols-2">
           <SectionTitle eyebrow="Imani ya Kilutheri" title="Tunachokiri" />
-          <div className="prose-church rounded-2xl border border-navy-100 bg-white p-8">
+          <div className="prose-church glass rounded-2xl p-8">
             <p>{beliefs.confession}</p>
           </div>
         </div>

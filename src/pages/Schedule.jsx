@@ -13,12 +13,12 @@ export default function Schedule() {
         eyebrow="Ratiba ya Ibada na Huduma"
         title="Nyakati za kukutana na kuabudu"
         subtitle="Karibu ujiunge nasi. Ibada zetu zinafanyika kwa lugha ya Kiswahili."
-        image="https://images.unsplash.com/photo-1445445290350-18a3b86e0b5a?auto=format&fit=crop&w=1600&q=75"
+        image="maombi-ibada"
       />
 
       <Section tint="cream">
         <SectionTitle eyebrow="Kila Wiki" title="Ratiba ya kawaida" />
-        <div className="overflow-hidden rounded-2xl border border-navy-100 bg-white">
+        <div data-reveal className="glass overflow-hidden rounded-2xl">
           <table className="w-full text-left">
             <thead className="bg-navy-950 text-cream">
               <tr>
@@ -35,7 +35,7 @@ export default function Schedule() {
             </thead>
             <tbody className="divide-y divide-navy-100">
               {services.map((s) => (
-                <tr key={s.name} className="transition-colors hover:bg-cream">
+                <tr key={s.name} className="transition-colors hover:bg-gold-500/10">
                   <td className="px-6 py-4">
                     <p className="font-semibold text-navy-900">{s.name}</p>
                     <p className="text-sm text-navy-500">{s.day}</p>
@@ -43,7 +43,7 @@ export default function Schedule() {
                   <td className="hidden px-6 py-4 text-sm text-navy-600 sm:table-cell">
                     {s.note}
                   </td>
-                  <td className="px-6 py-4 text-right font-display text-lg text-gold-700">
+                  <td className="px-4 py-4 text-right font-display text-base font-semibold text-gold-700 sm:px-6 sm:text-lg">
                     {s.time}
                   </td>
                 </tr>
@@ -58,7 +58,7 @@ export default function Schedule() {
         <div className="grid gap-6 sm:grid-cols-2">
           {sacraments.map((s) => (
             <div key={s.title} className="card">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy-900 text-gold-400">
+              <div className="icon-tile h-12 w-12 rounded-xl">
                 <Icon name="cross" className="h-6 w-6" />
               </div>
               <h3 className="mt-4 text-xl font-semibold">{s.title}</h3>
@@ -66,7 +66,7 @@ export default function Schedule() {
             </div>
           ))}
         </div>
-        <div className="mt-10 rounded-2xl bg-parchment p-8 text-center">
+        <div className="glass-gold mt-10 rounded-2xl p-7 text-center">
           <div className="flex flex-wrap justify-center gap-3">
             <Link to="/wasiliana" className="btn-navy">
               Wasiliana na ofisi ya kanisa

@@ -4,32 +4,15 @@ import PageHeader from './PageHeader.jsx'
 import { useLang } from '../lib/prefs.jsx'
 
 /** Kichwa cha ukurasa: njia (crumbs) + eyebrow + kichwa + utangulizi. */
-export function PageIntro({ crumbs = [], eyebrow, title, intro, children }) {
-  return (
-    <>
-      <PageHeader crumbs={crumbs} />
-      <section className="bg-white">
-        <div className="container-x pb-8 pt-10 sm:pt-14">
-          {eyebrow && (
-            <p className="mb-3 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.22em] text-gold-700">
-              <span className="h-[2px] w-7 rounded-full bg-gold-500" />
-              {eyebrow}
-            </p>
-          )}
-          <h1 className="max-w-3xl text-[clamp(1.9rem,4.6vw,3rem)] font-extrabold leading-[1.08] tracking-[-0.03em]">{title}</h1>
-          {intro && <p className="mt-4 max-w-2xl text-[15.5px] leading-relaxed text-soft">{intro}</p>}
-          {children}
-        </div>
-      </section>
-    </>
-  )
+export function PageIntro({ crumbs, eyebrow, title, intro, image, children }) {
+  return <PageHeader crumbs={crumbs} eyebrow={eyebrow} title={title} subtitle={intro} image={image}>{children}</PageHeader>
 }
 
 export function Loading({ rows = 3 }) {
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true" aria-live="polite">
       {Array.from({ length: rows }).map((_, i) => (
-        <div key={i} className="h-40 animate-pulse rounded-2xl bg-cream" />
+        <div key={i} className="h-40 animate-pulse rounded-2xl bg-navy-100" />
       ))}
     </div>
   )
@@ -37,7 +20,7 @@ export function Loading({ rows = 3 }) {
 
 export function Empty({ icon = 'calendar', title, text, action }) {
   return (
-    <div className="rounded-3xl border border-dashed border-line bg-white px-6 py-14 text-center">
+    <div className="glass rounded-3xl border-dashed px-6 py-14 text-center">
       <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-parchment text-gold-700">
         <Icon name={icon} className="h-6 w-6" />
       </span>
@@ -103,7 +86,7 @@ export function Tabs({ tabs, value, onChange }) {
           aria-selected={value === t.value}
           onClick={() => onChange(t.value)}
           className={`mx-1 shrink-0 rounded-full px-4 py-2 text-[13px] font-semibold transition-colors ${
-            value === t.value ? 'bg-ink text-white' : 'border border-line bg-white text-ink/75 hover:text-ink'
+            value === t.value ? 'bg-ink text-white shadow-soft' : 'border border-line bg-white text-ink/75 hover:border-gold-400 hover:text-ink'
           }`}
         >
           {t.label}

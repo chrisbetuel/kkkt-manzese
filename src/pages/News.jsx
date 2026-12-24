@@ -22,8 +22,8 @@ export default function News() {
 
   return (
     <>
-      <PageIntro crumbs={[t('Habari', 'News')]} eyebrow={t('Habari na Matangazo', 'News & Announcements')} title={t('Yanayoendelea kanisani', 'What’s happening at church')} />
-      <Section tint="white" className="!pt-0">
+      <PageIntro image="mahubiri-mimbari" crumbs={[t('Habari', 'News')]} eyebrow={t('Habari na Matangazo', 'News & Announcements')} title={t('Yanayoendelea kanisani', 'What’s happening at church')} />
+      <Section tint="white" className="!pt-10 sm:!pt-14">
         {loading ? (
           <Loading rows={6} />
         ) : !items.length ? (
@@ -32,8 +32,8 @@ export default function News() {
           <>
             <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {items.map((a, i) => (
-                <Link key={a.slug} to={`/habari/${a.slug}`} className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition-shadow hover:shadow-card">
-                  <img src={a.image || photos[i]} alt="" loading="lazy" className="aspect-[16/9] w-full object-cover" />
+                <Link key={a.slug} to={`/habari/${a.slug}`} className="glass lift group flex flex-col overflow-hidden rounded-2xl">
+                  <div className="aspect-[16/9] overflow-hidden bg-navy-100"><img src={a.image || photos[i]} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" /></div>
                   <div className="flex flex-1 flex-col p-5">
                     <p className="text-[12px] font-semibold text-gold-700">{a.date || fmtDate(a.publishedAt, { lang })}</p>
                     <h2 className="mt-1 text-base font-bold group-hover:text-gold-700">{a.title}</h2>
@@ -67,8 +67,8 @@ export function NewsDetail() {
 
   return (
     <>
-      <PageIntro crumbs={[t('Habari', 'News'), a.title]} eyebrow={a.date || fmtDate(a.publishedAt, { lang })} title={a.title} />
-      <Section tint="white" className="!pt-0">
+      <PageIntro image="mahubiri-mimbari" crumbs={[t('Habari', 'News'), a.title]} eyebrow={a.date || fmtDate(a.publishedAt, { lang })} title={a.title} />
+      <Section tint="white" className="!pt-10 sm:!pt-14">
         <article className="mx-auto max-w-3xl">
           {a.image && <img src={a.image} alt="" className="mb-6 w-full rounded-3xl object-cover" />}
           <p className="whitespace-pre-line text-[16.5px] leading-relaxed text-ink/85">{a.body}</p>

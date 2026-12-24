@@ -17,6 +17,7 @@
   --brass-500: #c89128;
   --brass-600: #8a5a08;
   --brass-400: #e5b972;
+  --ease: cubic-bezier(0.22, 0.8, 0.26, 1);
 }
 
 @layer base {
@@ -43,7 +44,7 @@
   body {
     @apply antialiased;
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-    background-color: #fff;
+    background-color: #f6f8fb;
     color: var(--ink);
     line-height: 1.6;
   }
@@ -81,69 +82,186 @@
     @apply mx-auto w-full max-w-[1200px] px-5 lg:px-8;
   }
 
-  /* Vitufe — vidonge (pill), herufi za kawaida, kivuli laini */
+  /* Vitufe — vidonge (pill), mng'ao laini unaopita juu wakati wa hover */
   .btn,
   .btn-primary,
   .btn-navy,
   .btn-outline,
   .btn-gold {
-    @apply inline-flex items-center justify-center gap-2 text-sm font-semibold transition-all duration-200;
+    @apply relative isolate inline-flex items-center justify-center gap-2 overflow-hidden text-sm font-semibold;
     padding: 0.8rem 1.6rem;
     border: 1.5px solid transparent;
     border-radius: 9999px;
+    transition: transform 0.25s var(--ease), box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  }
+  .btn-primary::after,
+  .btn-gold::after {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    z-index: -1;
+    width: 45%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+    transform: translateX(-120%) skewX(-18deg);
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #1d3156, #0e2344 60%);
+    color: #fff;
+    box-shadow: 0 10px 22px -10px rgba(14, 35, 68, 0.6);
+  }
+  /* Kitufe cha pili kwenye mandhari ya mwanga */
+  .btn-navy {
+    border-color: rgba(14, 35, 68, 0.12);
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--ink);
+    box-shadow: 0 6px 18px -10px rgba(14, 35, 68, 0.25);
+  }
+  .btn-gold {
+    background: linear-gradient(135deg, #e5b972, #c89128 65%);
+    color: #0e2344;
+    box-shadow: 0 10px 22px -10px rgba(200, 145, 40, 0.7);
+  }
+  /* Kitufe kwenye mandhari ya giza */
+  .btn-outline {
+    border-color: rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+  }
+
+  @media (hover: hover) {
+    .btn-primary:hover,
+    .btn-navy:hover,
+    .btn-gold:hover,
+    .btn-outline:hover { transform: translateY(-2px); }
+    .btn-primary:hover { box-shadow: 0 14px 30px -10px rgba(14, 35, 68, 0.7), 0 0 0 4px rgba(200, 145, 40, 0.16); }
+    .btn-gold:hover { box-shadow: 0 14px 32px -8px rgba(200, 145, 40, 0.8), 0 0 0 4px rgba(200, 145, 40, 0.2); }
+    .btn-navy:hover { border-color: var(--brass); box-shadow: 0 12px 24px -12px rgba(200, 145, 40, 0.55); }
+    .btn-outline:hover { border-color: #fff; background: #fff; color: #0e2344; }
+    .btn-primary:hover::after,
+    .btn-gold:hover::after { transform: translateX(340%) skewX(-18deg); transition: transform 0.75s ease; }
   }
   .btn:active,
   .btn-primary:active,
   .btn-navy:active,
   .btn-outline:active,
-  .btn-gold:active {
-    transform: translateY(1px);
+  .btn-gold:active { transform: scale(0.97); transition-duration: 0.08s; }
+  .btn-primary:disabled,
+  .btn-navy:disabled,
+  .btn-gold:disabled { transform: none; }
+
+  /* ---------- Kioo (glass) ----------
+   * Uso una weupe wa kutosha ili maandishi yasomeke hata kivinjari kisipotumia blur. */
+  .glass,
+  .card {
+    border: 1px solid rgba(14, 35, 68, 0.09);
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.68));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 14px 34px -22px rgba(14, 35, 68, 0.32);
+  }
+  .card { @apply p-6; border-radius: 18px; }
+  .glass-gold {
+    border: 1px solid rgba(200, 145, 40, 0.3);
+    background: linear-gradient(145deg, rgba(253, 244, 227, 0.95), rgba(255, 255, 255, 0.72));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 14px 34px -22px rgba(138, 90, 8, 0.35);
+  }
+  .glass-dark {
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: linear-gradient(145deg, rgba(20, 42, 78, 0.78), rgba(9, 24, 48, 0.66));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 20px 44px -24px rgba(0, 0, 0, 0.7);
+  }
+  /* kadi ya navy: mwanga wa dhahabu kwenye kona */
+  .panel-navy {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: radial-gradient(120% 130% at 100% 0%, rgba(200, 145, 40, 0.3), transparent 46%), linear-gradient(145deg, #15284a, #091830 70%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 22px 48px -26px rgba(9, 24, 48, 0.75);
+  }
+  /* blur kwenye skrini kubwa pekee — simu za bei nafuu zibaki nyepesi */
+  @media (min-width: 1024px) {
+    .glass, .card, .glass-gold { -webkit-backdrop-filter: blur(10px) saturate(1.25); backdrop-filter: blur(10px) saturate(1.25); }
+    .glass-dark { -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
   }
 
-  .btn-primary {
-    background: var(--ink);
-    color: #fff;
-    box-shadow: 0 10px 22px -10px rgba(14, 35, 68, 0.6);
-  }
-  .btn-primary:hover {
-    background: #1d3156;
-    transform: translateY(-1px);
-    box-shadow: 0 14px 26px -10px rgba(14, 35, 68, 0.65);
+  /* kisanduku cha ikoni */
+  .icon-tile {
+    @apply flex shrink-0 items-center justify-center text-gold-300;
+    background: linear-gradient(145deg, #1d3156, #091830);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 18px -10px rgba(14, 35, 68, 0.7);
   }
 
-  /* Kitufe cha pili kwenye mandhari nyeupe */
-  .btn-navy {
-    border-color: var(--line);
-    background: #fff;
-    color: var(--ink);
-    box-shadow: 0 6px 18px -10px rgba(14, 35, 68, 0.25);
+  /* ---------- Kuinuka (hover) na mguso (simu) ---------- */
+  .lift,
+  .card { transition: transform 0.35s var(--ease), box-shadow 0.35s ease, border-color 0.35s ease; }
+  @media (hover: hover) {
+    .lift:hover,
+    .card:hover {
+      transform: perspective(900px) translateY(-6px) rotateX(1.5deg);
+      border-color: rgba(200, 145, 40, 0.5);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 28px 48px -26px rgba(14, 35, 68, 0.45), 0 0 34px -14px rgba(200, 145, 40, 0.5);
+    }
   }
-  .btn-navy:hover {
-    border-color: var(--brass);
-    color: var(--ink);
-    transform: translateY(-1px);
+  a.lift:active,
+  a.card:active { transform: scale(0.985); transition-duration: 0.1s; }
+
+  /* kadi chache zilizochaguliwa huelea polepole */
+  .floaty { animation: floaty 9s ease-in-out infinite; }
+  .floaty:hover,
+  .floaty:focus-within { animation-play-state: paused; }
+
+  /* ---------- Rangi za sehemu: nusu-uwazi juu ya mwanga wa nyuma ---------- */
+  .tint-mist { background: linear-gradient(180deg, rgba(226, 234, 245, 0.62), rgba(240, 243, 248, 0.42)); }
+  .tint-light { background: rgba(255, 255, 255, 0.6); }
+  .tint-gold { background: rgba(253, 244, 227, 0.7); }
+
+  /* mwanga wa rangi (gradient tu, bila filter) */
+  .glow { position: absolute; border-radius: 9999px; pointer-events: none; animation: drift 26s ease-in-out infinite alternate; }
+  .glow-gold { background: radial-gradient(closest-side, rgba(217, 162, 69, 0.42), transparent); }
+  .glow-blue { background: radial-gradient(closest-side, rgba(86, 125, 196, 0.38), transparent); animation-duration: 34s; animation-direction: alternate-reverse; }
+
+  /* ---------- Kichwa cha kurasa ---------- */
+  .page-hero { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(120deg, #091830, #15284a); color: #fff; }
+  .page-hero::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: linear-gradient(90deg, #c89128, rgba(229, 185, 114, 0.7) 35%, transparent 85%);
+  }
+  .page-hero-photo { position: absolute; inset: 0 0 0 auto; z-index: -2; height: 100%; width: 100%; object-fit: cover; object-position: 50% 30%; opacity: 0.55; animation: slow-zoom 24s ease-out both; }
+  .page-hero-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(9, 24, 48, 0.9), rgba(9, 24, 48, 0.76)); }
+  @media (min-width: 1024px) {
+    .page-hero-photo { width: 56%; opacity: 0.8; }
+    .page-hero-shade { background: linear-gradient(90deg, #0b1b36 44%, rgba(11, 27, 54, 0.82) 62%, rgba(11, 27, 54, 0.35)); }
   }
 
-  .btn-gold {
-    background: var(--brass);
-    color: var(--ink);
-    box-shadow: 0 10px 22px -10px rgba(200, 145, 40, 0.7);
-  }
-  .btn-gold:hover {
-    background: #d9a245;
-    transform: translateY(-1px);
-  }
+  /* maandishi hujitokeza mstari kwa mstari */
+  .stagger-in > * { animation: rise 0.8s var(--ease) both; }
+  .stagger-in > :nth-child(2) { animation-delay: 0.09s; }
+  .stagger-in > :nth-child(3) { animation-delay: 0.18s; }
+  .stagger-in > :nth-child(4) { animation-delay: 0.27s; }
+  .stagger-in > :nth-child(5) { animation-delay: 0.36s; }
+  .stagger-in > :nth-child(n + 6) { animation-delay: 0.45s; }
 
-  /* Kitufe kwenye mandhari ya giza */
-  .btn-outline {
-    border-color: rgba(255, 255, 255, 0.45);
-    background: rgba(255, 255, 255, 0.08);
-    color: #fff;
+  /* ---------- Hero ya mwanzo ---------- */
+  .hero-shade { background: linear-gradient(180deg, rgba(9, 24, 48, 0.62), rgba(9, 24, 48, 0.78) 45%, rgba(9, 24, 48, 0.93)); }
+  @media (min-width: 1024px) {
+    .hero-shade { background: linear-gradient(90deg, rgba(9, 24, 48, 0.96) 18%, rgba(9, 24, 48, 0.8) 44%, rgba(9, 24, 48, 0.18) 78%, rgba(9, 24, 48, 0.3)), linear-gradient(0deg, rgba(9, 24, 48, 0.55), transparent 40%); }
   }
-  .btn-outline:hover {
-    border-color: #fff;
-    background: #fff;
-    color: var(--ink);
+  /* mstari wa kichwa unaopanda kutoka nyuma ya ukingo */
+  .line { display: block; overflow: hidden; padding: 0.06em 0 0.16em; margin-bottom: -0.16em; }
+  .line > span { display: block; animation: line-up 0.95s var(--ease) both; }
+  .line:nth-child(2) > span { animation-delay: 0.12s; }
+
+  .pop-in { animation: pop 0.22s var(--ease) both; }
+
+  /* mduara unaopanuka (transform/opacity pekee) */
+  .pulse-ring::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: rgba(200, 145, 40, 0.5);
+    animation: ring 3.2s ease-out infinite;
   }
 
   /* Eyebrow / kicker with brass diamond glyph */
@@ -160,15 +278,6 @@
     @apply justify-center;
   }
 
-  .card {
-    @apply p-6 transition-colors duration-200;
-    border: 1px solid var(--ink-10);
-    background: #fff;
-    border-radius: 18px;
-  }
-  .card:hover {
-    border-color: var(--brass-400);
-  }
 
   .prose-church p {
     @apply mb-4 leading-relaxed;
@@ -190,6 +299,39 @@
 }
 
 /* ===================================================================
+ * Mwanga wa nyuma wa tovuti nzima, na kuonekana kwa upole (Reveal.jsx)
+ * =================================================================== */
+.ambient { position: fixed; inset: 0; z-index: -10; overflow: hidden; pointer-events: none; }
+.ambient i { position: absolute; border-radius: 9999px; animation: drift 38s ease-in-out infinite alternate; will-change: transform; }
+.ambient i:nth-child(1) { left: -14%; top: -18%; height: 80vmax; width: 80vmax; background: radial-gradient(closest-side, rgba(229, 185, 114, 0.34), transparent); }
+.ambient i:nth-child(2) { right: -22%; top: 12%; height: 85vmax; width: 85vmax; background: radial-gradient(closest-side, rgba(86, 125, 196, 0.3), transparent); animation-duration: 46s; animation-direction: alternate-reverse; }
+.ambient i:nth-child(3) { bottom: -34%; left: 18%; height: 70vmax; width: 70vmax; background: radial-gradient(closest-side, rgba(200, 145, 40, 0.18), transparent); animation-duration: 54s; }
+
+@keyframes drift { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(5%, 6%, 0) scale(1.12); } }
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@keyframes line-up { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes pop { from { opacity: 0; translate: 0 -8px; } to { opacity: 1; translate: 0 0; } }
+@keyframes floaty { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+@keyframes slow-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+@keyframes ring { 0% { opacity: 0.7; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.12, 1.4); } }
+
+[data-rv='in'] {
+  transition: opacity 0.75s var(--ease) var(--rv-delay, 0ms), translate 0.75s var(--ease) var(--rv-delay, 0ms);
+}
+[data-rv='wait'] { opacity: 0; translate: 0 26px; }
+/* vichwa: eyebrow, kichwa, kisha maelezo */
+[data-reveal='lines'][data-rv='in'] > * { transition: opacity 0.7s var(--ease), translate 0.7s var(--ease); }
+[data-reveal='lines'][data-rv='in'] > :nth-child(2) { transition-delay: 0.1s; }
+[data-reveal='lines'][data-rv='in'] > :nth-child(3) { transition-delay: 0.2s; }
+[data-reveal='lines'][data-rv='wait'] > * { opacity: 0; translate: 0 18px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient i, .glow, .floaty, .page-hero-photo, .stagger-in > *, .line > span, .pop-in, .pulse-ring::before { animation: none !important; }
+  .pulse-ring::before { opacity: 0; }
+  .lift:hover, .card:hover, .btn-primary:hover, .btn-gold:hover, .btn-navy:hover, .btn-outline:hover { transform: none !important; }
+}
+
+/* ===================================================================
  * Mandhari ya giza (html.dark) — hubadili nyuso na maandishi ya madarasa
  * yaliyopo bila kuandika upya kila kipengele. Rangi zimechaguliwa kwa
  * utofautishaji unaosomeka (WCAG AA) kwenye simu na kompyuta.
@@ -199,6 +341,10 @@ html.dark {
   --paper: #0d1a2e;
   --line: #24324d;
   --soft: #9aa6ba;
+  --ink-75: rgba(232, 237, 245, 0.82);
+  --ink-65: rgba(232, 237, 245, 0.72);
+  --ink-20: rgba(232, 237, 245, 0.2);
+  --ink-10: rgba(232, 237, 245, 0.12);
 }
 html.dark body { background-color: #0b1526; color: #e6ebf3; }
 
@@ -209,7 +355,8 @@ html.dark .bg-white\/70,
 html.dark .bg-white\/60 { background-color: #101d33 !important; }
 html.dark .bg-cream { background-color: #0d1a2e !important; }
 html.dark .bg-parchment,
-html.dark .bg-parchment\/60 { background-color: #1a2436 !important; }
+html.dark .bg-parchment\/60,
+html.dark .bg-parchment\/70 { background-color: #1a2436 !important; }
 html.dark .bg-navy-50,
 html.dark .bg-gold-50\/60,
 html.dark .bg-gold-100 { background-color: #17233a !important; }
@@ -240,18 +387,24 @@ html.dark .to-gold-100 { --tw-gradient-to: #0b1526 var(--tw-gradient-to-position
 html.dark h1, html.dark h2, html.dark h3, html.dark h4 { color: #f1f4f9; }
 html.dark .text-ink,
 html.dark .text-navy-900,
-html.dark .text-navy-800 { color: #e8edf5 !important; }
+html.dark .text-navy-800,
+html.dark .hover\:text-ink:hover,
+html.dark .group:hover .group-hover\:text-gold-700,
+html.dark .hover\:text-gold-800:hover { color: #e8edf5 !important; }
 html.dark .text-ink\/85, html.dark .text-ink\/80, html.dark .text-ink\/75,
-html.dark .text-ink\/70 { color: rgb(232 237 245 / 0.82) !important; }
-html.dark .text-ink\/60, html.dark .text-ink\/55, html.dark .text-ink\/50,
+html.dark .text-ink\/70, html.dark .text-ink\/65, html.dark .text-navy-700 { color: rgb(232 237 245 / 0.82) !important; }
+html.dark .text-ink\/60, html.dark .text-ink\/55, html.dark .text-ink\/50, html.dark .text-ink\/45,
 html.dark .text-ink\/40, html.dark .text-ink\/35, html.dark .text-ink\/30 { color: rgb(232 237 245 / 0.6) !important; }
 html.dark .text-soft,
 html.dark .text-navy-600,
 html.dark .text-navy-500 { color: #a3afc2 !important; }
 html.dark .text-gold-700,
+html.dark .text-gold-600,
+html.dark .eyebrow,
+html.dark .hover\:text-gold-700:hover,
 html.dark .text-gold-800 { color: #e5b972 !important; }
-html.dark .text-red-800, html.dark .text-red-700 { color: #fca5a5 !important; }
-html.dark .text-emerald-800, html.dark .text-emerald-700 { color: #6ee7b7 !important; }
+html.dark .text-red-800, html.dark .text-red-700, html.dark .text-red-600 { color: #fca5a5 !important; }
+html.dark .text-emerald-800, html.dark .text-emerald-700, html.dark .text-emerald-600 { color: #6ee7b7 !important; }
 html.dark .bg-red-50 { background-color: rgb(127 29 29 / 0.25) !important; }
 html.dark .bg-emerald-50 { background-color: rgb(6 78 59 / 0.3) !important; }
 html.dark .border-red-200 { border-color: rgb(248 113 113 / 0.35) !important; }
@@ -260,16 +413,36 @@ html.dark .border-emerald-200 { border-color: rgb(52 211 153 / 0.35) !important;
 /* mipaka */
 html.dark .border-line,
 html.dark .border-navy-100,
+html.dark .border-navy-200, html.dark .border-navy-300,
 html.dark .border-ink\/10, html.dark .border-ink\/12, html.dark .border-ink\/15,
 html.dark .border-ink\/20, html.dark .border-ink\/25,
 html.dark .border-white\/70 { border-color: #24324d !important; }
 html.dark .divide-line > :not([hidden]) ~ :not([hidden]) { border-color: #24324d !important; }
 
 /* vipengele */
-html.dark .card { background: #101d33; border-color: #24324d; }
+html.dark .card,
+html.dark .glass {
+  border-color: rgba(174, 189, 214, 0.17);
+  background: linear-gradient(145deg, rgba(27, 45, 77, 0.88), rgba(15, 28, 50, 0.76));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 18px 40px -24px rgba(0, 0, 0, 0.8);
+}
+html.dark .glass-gold {
+  border-color: rgba(229, 185, 114, 0.28);
+  background: linear-gradient(145deg, rgba(58, 46, 26, 0.75), rgba(18, 31, 54, 0.85));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 18px 40px -24px rgba(0, 0, 0, 0.8);
+}
+html.dark .bg-white\/80 { background-color: rgb(13 24 43 / 0.84) !important; }
+html.dark .bg-navy-100 { background-color: #1b2a45 !important; }
+html.dark .tint-mist { background: rgba(13, 26, 46, 0.62); }
+html.dark .tint-light { background: rgba(11, 21, 38, 0.45); }
+html.dark .tint-gold { background: rgba(26, 36, 54, 0.6); }
+html.dark .ambient { opacity: 0.55; }
+@media (hover: hover) {
+  html.dark .lift:hover, html.dark .card:hover { border-color: rgba(229, 185, 114, 0.5); }
+}
+html.dark .icon-tile { background: linear-gradient(145deg, #2a4069, #15284a); }
 html.dark .btn-navy { background: #101d33; border-color: #2c3b58; color: #e8edf5; }
-html.dark .btn-primary { background: #c89128; color: #0e2344; }
-html.dark .btn-primary:hover { background: #d9a245; }
+html.dark .btn-primary { background: linear-gradient(135deg, #e5b972, #c89128 65%); color: #0e2344; }
 html.dark input:not([type='checkbox']):not([type='radio']),
 html.dark select,
 html.dark textarea { background-color: #0d1a2e !important; color: #e8edf5 !important; border-color: #2c3b58 !important; }
@@ -280,6 +453,7 @@ html.dark :focus-visible { box-shadow: 0 0 0 2px #0b1526, 0 0 0 4px #e5b972; }
  * Kuchapisha kadi ya uanachama (ukubwa wa kadi ya benki: 85.6 × 54 mm)
  * =================================================================== */
 @media print {
+  [data-rv], [data-rv] > * { opacity: 1 !important; translate: none !important; }
   body * { visibility: hidden; }
   .print-card, .print-card * { visibility: visible; }
   .print-card {

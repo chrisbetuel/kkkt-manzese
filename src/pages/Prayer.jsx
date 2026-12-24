@@ -59,7 +59,7 @@ function PrayerCard({ p }) {
   }
 
   return (
-    <figure className="rounded-2xl flex flex-col border border-ink/12 bg-white p-5">
+    <figure className="glass rounded-2xl flex flex-col p-5">
       <div className="flex items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-gold-600">
           <Icon name="hands" className="h-3.5 w-3.5" />
@@ -75,7 +75,7 @@ function PrayerCard({ p }) {
       <blockquote className="mt-3 flex-1 text-[13px] leading-relaxed text-ink/75">{p.body}</blockquote>
 
       {p.answered && p.answerNote && (
-        <p className="rounded-full mt-3 border-l-2 border-gold-500 bg-cream px-3 py-2 text-[12px] text-ink/70">
+        <p className="rounded-xl mt-3 border-l-2 border-gold-500 bg-cream px-3 py-2 text-[12px] text-ink/70">
           <span className="font-semibold text-gold-700">Shukrani: </span>
           {p.answerNote}
         </p>
@@ -87,7 +87,7 @@ function PrayerCard({ p }) {
           type="button"
           onClick={join}
           disabled={done}
-          className={`inline-flex shrink-0 items-center gap-1.5 border px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors ${
+          className={`inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors ${
             done
               ? 'border-gold-300 bg-gold-50 text-gold-700'
               : 'border-ink/20 text-ink/60 hover:border-ink hover:text-ink'
@@ -95,7 +95,7 @@ function PrayerCard({ p }) {
         >
           <Icon name="hands" className="h-3.5 w-3.5" />
           {done ? 'Umeungana' : 'Naungana'}
-          {count > 0 && <span className="text-ink/40">· {count}</span>}
+          {count > 0 && <span className="text-ink/60">· {count}</span>}
         </button>
       </div>
     </figure>
@@ -152,22 +152,21 @@ export default function Prayer() {
 
   return (
     <>
-      <PageHeader crumbs={['Maombi']} />
+      <PageHeader
+        crumbs={['Maombi']}
+        eyebrow="Ukuta wa Maombi"
+        title="Tuombeane"
+        subtitle="Maombi ambayo waombaji wameridhia yashirikiwe. Ungana nasi kuwaombea wengine (Yakobo 5:16)."
+      />
 
       <Section tint="cream">
-        <SectionTitle
-          eyebrow="Ukuta wa Maombi"
-          title="Tuombeane"
-          intro="Maombi ambayo waombaji wameridhia yashirikiwe. Ungana nasi kuwaombea wengine (Yakobo 5:16)."
-        />
-
         {cats.length > 2 && (
           <div className="mb-8 flex flex-wrap gap-2">
             {cats.map((c) => (
               <button
                 key={c}
                 onClick={() => setFilter(c)}
-                className={`border px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors ${
+                className={`rounded-full border px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors ${
                   filter === c
                     ? 'border-ink bg-ink text-cream'
                     : 'border-ink/25 bg-white/70 text-ink/70 hover:border-ink hover:text-ink'
@@ -180,7 +179,7 @@ export default function Prayer() {
         )}
 
         {list.length === 0 ? (
-          <p className="rounded-2xl border border-ink/12 bg-white/70 p-6 text-sm text-ink/55">
+          <p className="glass rounded-2xl p-6 text-sm text-ink/55">
             Bado hakuna maombi ukutani. Kuwa wa kwanza kuwasilisha hapa chini.
           </p>
         ) : (
@@ -202,7 +201,7 @@ export default function Prayer() {
           />
 
           {done ? (
-            <div className="rounded-2xl flex flex-col items-center border border-gold-200 bg-white px-6 py-14 text-center">
+            <div className="glass rounded-2xl flex flex-col items-center px-6 py-14 text-center">
               <span className="rounded-2xl flex h-16 w-16 items-center justify-center bg-gold-100 text-gold-700">
                 <Icon name="hands" className="h-8 w-8" />
               </span>
@@ -224,7 +223,7 @@ export default function Prayer() {
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="rounded-2xl space-y-5 border border-ink/12 bg-white p-6 md:p-8">
+            <form onSubmit={handleSubmit} className="glass rounded-2xl space-y-5 p-6 md:p-8">
               <fieldset>
                 <legend className="mb-2 text-[13px] font-semibold text-ink">Unahitaji nini?</legend>
                 <div className="grid gap-2 sm:grid-cols-2">

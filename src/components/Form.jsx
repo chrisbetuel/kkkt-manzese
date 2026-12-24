@@ -194,7 +194,7 @@ export function FormPanel({
 
   if (done) {
     return (
-      <div className="flex flex-col items-center justify-center rounded-3xl border border-gold-200 bg-white px-6 py-14 text-center">
+      <div className="flex flex-col items-center justify-center glass rounded-3xl px-6 py-14 text-center">
         <span className="flex h-16 w-16 items-center justify-center rounded-full bg-gold-100 text-gold-700">
           <Icon name="heart" className="h-8 w-8" />
         </span>
@@ -214,7 +214,7 @@ export function FormPanel({
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-5 rounded-3xl border border-navy-100 bg-white p-6 md:p-8"
+      className="glass space-y-5 rounded-3xl p-6 md:p-8"
     >
       {children}
       {note && (

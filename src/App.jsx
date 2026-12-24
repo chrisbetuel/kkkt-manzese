@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react'
+import { lazy } from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import Layout from './components/Layout.jsx'
 import ScrollToTop from './components/ScrollToTop.jsx'
@@ -38,72 +38,61 @@ const VerifyCard = page(() => import('./pages/Community.jsx'), 'VerifyCard')
 const Account = page(() => import('./pages/Account.jsx'))
 const NotFound = page(() => import('./pages/NotFound.jsx'))
 
-function PageLoading() {
-  return (
-    <div className="container-x py-20" aria-busy="true">
-      <div className="h-8 w-1/2 animate-pulse rounded-lg bg-cream" />
-      <div className="mt-4 h-4 w-2/3 animate-pulse rounded bg-cream" />
-    </div>
-  )
-}
-
 export default function App() {
   return (
     <>
       <ScrollToTop />
-      <Suspense fallback={<PageLoading />}>
-        <Routes>
-          <Route element={<Layout />}>
-            <Route path="/" element={<Home />} />
-            <Route path="/kuhusu" element={<About />} />
-            <Route path="/uongozi" element={<Leadership />} />
-            <Route path="/ratiba" element={<Schedule />} />
-            <Route path="/tazama" element={<Live />} />
-            <Route path="/idara" element={<Departments />} />
-            <Route path="/idara/diakonia" element={<Navigate to="/idara" replace />} />
-            <Route path="/idara/wanaume" element={<Navigate to="/idara" replace />} />
-            <Route path="/huduma" element={<Departments />} />
-            <Route path="/idara/:slug" element={<MinistryDetail />} />
-            <Route path="/jumuiya" element={<Jumuiya />} />
-            <Route path="/matukio" element={<Events />} />
-            <Route path="/matukio/:slug" element={<EventDetail />} />
-            <Route path="/mahubiri/:slug" element={<SermonDetail />} />
-            <Route path="/habari" element={<News />} />
-            <Route path="/habari/:slug" element={<NewsDetail />} />
-            <Route path="/neno-la-leo" element={<Devotions />} />
-            <Route path="/neno-la-leo/:date" element={<Devotions />} />
-            <Route path="/maktaba" element={<Library />} />
-            <Route path="/maktaba/:slug" element={<LibraryDetail />} />
-            <Route path="/miradi" element={<Projects />} />
-            <Route path="/miradi/:slug" element={<ProjectDetail />} />
-            <Route path="/michango" element={<Giving />} />
-            <Route path="/matunzio" element={<Gallery />} />
-            <Route path="/matunzio/:slug" element={<Gallery />} />
-            <Route path="/wasiliana" element={<Contact />} />
-            <Route path="/karibu" element={<Visitor />} />
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/kuhusu" element={<About />} />
+          <Route path="/uongozi" element={<Leadership />} />
+          <Route path="/ratiba" element={<Schedule />} />
+          <Route path="/tazama" element={<Live />} />
+          <Route path="/idara" element={<Departments />} />
+          <Route path="/idara/diakonia" element={<Navigate to="/idara" replace />} />
+          <Route path="/idara/wanaume" element={<Navigate to="/idara" replace />} />
+          <Route path="/huduma" element={<Departments />} />
+          <Route path="/idara/:slug" element={<MinistryDetail />} />
+          <Route path="/jumuiya" element={<Jumuiya />} />
+          <Route path="/matukio" element={<Events />} />
+          <Route path="/matukio/:slug" element={<EventDetail />} />
+          <Route path="/mahubiri/:slug" element={<SermonDetail />} />
+          <Route path="/habari" element={<News />} />
+          <Route path="/habari/:slug" element={<NewsDetail />} />
+          <Route path="/neno-la-leo" element={<Devotions />} />
+          <Route path="/neno-la-leo/:date" element={<Devotions />} />
+          <Route path="/maktaba" element={<Library />} />
+          <Route path="/maktaba/:slug" element={<LibraryDetail />} />
+          <Route path="/miradi" element={<Projects />} />
+          <Route path="/miradi/:slug" element={<ProjectDetail />} />
+          <Route path="/michango" element={<Giving />} />
+          <Route path="/matunzio" element={<Gallery />} />
+          <Route path="/matunzio/:slug" element={<Gallery />} />
+          <Route path="/wasiliana" element={<Contact />} />
+          <Route path="/karibu" element={<Visitor />} />
 
-            <Route path="/shiriki" element={<Involve />} />
-            <Route path="/jiunge" element={<JoinTeam />} />
-            <Route path="/kujitolea" element={<Volunteer />} />
-            {/* sehemu zilizoondolewa — viungo vya zamani visivunjike */}
-            <Route path="/mahubiri" element={<Navigate to="/neno-la-leo" replace />} />
-            <Route path="/mahubiri/pakia" element={<Navigate to="/neno-la-leo" replace />} />
-            <Route path="/mipango-ya-kusoma" element={<Navigate to="/neno-la-leo" replace />} />
-            <Route path="/mipango-ya-kusoma/:slug" element={<Navigate to="/neno-la-leo" replace />} />
-            <Route path="/elimu" element={<Navigate to="/neno-la-leo" replace />} />
-            <Route path="/ubatizo" element={<Navigate to="/ratiba" replace />} />
-            <Route path="/ushuhuda" element={<Navigate to="/" replace />} />
-            <Route path="/maombi" element={<Prayer />} />
-            <Route path="/jisajili" element={<Register />} />
-            <Route path="/ubia" element={<Partner />} />
+          <Route path="/shiriki" element={<Involve />} />
+          <Route path="/jiunge" element={<JoinTeam />} />
+          <Route path="/kujitolea" element={<Volunteer />} />
+          {/* sehemu zilizoondolewa — viungo vya zamani visivunjike */}
+          <Route path="/mahubiri" element={<Navigate to="/neno-la-leo" replace />} />
+          <Route path="/mahubiri/pakia" element={<Navigate to="/neno-la-leo" replace />} />
+          <Route path="/mipango-ya-kusoma" element={<Navigate to="/neno-la-leo" replace />} />
+          <Route path="/mipango-ya-kusoma/:slug" element={<Navigate to="/neno-la-leo" replace />} />
+          <Route path="/elimu" element={<Navigate to="/neno-la-leo" replace />} />
+          <Route path="/ubatizo" element={<Navigate to="/ratiba" replace />} />
+          <Route path="/ushuhuda" element={<Navigate to="/" replace />} />
+          <Route path="/maombi" element={<Prayer />} />
+          <Route path="/jisajili" element={<Register />} />
+          <Route path="/ubia" element={<Partner />} />
 
-            <Route path="/akaunti" element={<Account />} />
-            <Route path="/thibitisha/:token" element={<VerifyCard />} />
+          <Route path="/akaunti" element={<Account />} />
+          <Route path="/thibitisha/:token" element={<VerifyCard />} />
 
-            <Route path="*" element={<NotFound />} />
-          </Route>
-        </Routes>
-      </Suspense>
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
     </>
   )
 }

@@ -60,7 +60,7 @@ export default function Contact() {
         eyebrow="Wasiliana Nasi"
         title="Tungependa kusikia kutoka kwako"
         subtitle="Tuma ujumbe, tupigie simu, au tembelea kanisani. Karibu sana."
-        image="https://images.unsplash.com/photo-1519974719765-e6559eac2575?auto=format&fit=crop&w=1600&q=75"
+        image="washirika"
       />
 
       <Section tint="cream">
@@ -75,9 +75,9 @@ export default function Contact() {
                   href={d.href}
                   target={d.icon === 'pin' || d.icon === 'whatsapp' ? '_blank' : undefined}
                   rel="noreferrer"
-                  className="flex items-center gap-4 rounded-2xl border border-navy-100 bg-white p-5 transition-colors hover:border-gold-300"
+                  className="flex items-center gap-4 glass rounded-2xl lift group p-5"
                 >
-                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy-900 text-gold-400">
+                  <span className="icon-tile h-12 w-12 rounded-xl">
                     <Icon name={d.icon} className="h-6 w-6" />
                   </span>
                   <div>
@@ -102,7 +102,7 @@ export default function Contact() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={name}
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-navy-200 text-navy-700 transition-colors hover:border-gold-400 hover:text-gold-700"
+                  className="flex glass h-11 w-11 items-center justify-center rounded-full text-navy-700 transition-all duration-300 hover:-translate-y-1 hover:border-gold-400 hover:text-gold-700 active:scale-95"
                 >
                   <Icon name={name} className="h-5 w-5" />
                 </a>
@@ -111,7 +111,7 @@ export default function Contact() {
           </div>
 
           {/* Form */}
-          <div className="rounded-3xl border border-navy-100 bg-white p-6 md:p-8">
+          <div className="glass rounded-3xl p-6 md:p-8">
             {sent ? (
               <div className="flex h-full flex-col items-center justify-center py-12 text-center">
                 <span className="flex h-16 w-16 items-center justify-center rounded-full bg-gold-100 text-gold-700">
@@ -154,14 +154,18 @@ export default function Contact() {
       </Section>
 
       {/* Map */}
-      <section className="h-[420px] w-full">
+      <section className="tint-light pb-14 sm:pb-20">
+        <div className="container-x">
+          <div data-reveal className="glass h-[340px] rounded-3xl p-2 sm:h-[420px]">
         <iframe
           title="Ramani ya KKKT Manzese"
           src={church.mapEmbed}
-          className="rounded-xl h-full w-full border-0 grayscale-[0.2]"
+          className="h-full w-full rounded-2xl border-0 bg-navy-100"
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
         />
+          </div>
+        </div>
       </section>
     </>
   )

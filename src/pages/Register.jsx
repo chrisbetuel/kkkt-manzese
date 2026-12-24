@@ -145,7 +145,7 @@ const money = (v) => (v === '' || v == null ? '' : Number(v).toLocaleString('en-
 
 // ---- vipengele vidogo vya fomu ----
 const inputCls = (err) =>
-  `w-full rounded-xl border bg-white px-4 py-3 text-[15px] text-ink outline-none transition-colors placeholder:text-ink/35 focus:border-gold-400 focus:ring-4 focus:ring-gold-100 ${
+  `w-full rounded-xl border bg-white px-4 py-3 text-[15px] text-ink outline-none transition-colors placeholder:text-ink/60 focus:border-gold-400 focus:ring-4 focus:ring-gold-100 ${
     err ? 'border-red-400' : 'border-line'
   }`
 
@@ -154,7 +154,7 @@ function FieldShell({ id, label: text, required, optional, hint, error, children
     <div>
       <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-ink/85">
         {text} {required && <span className="text-gold-600">*</span>}
-        {optional && <span className="ml-1 text-xs font-normal text-ink/40">({optional})</span>}
+        {optional && <span className="ml-1 text-xs font-normal text-ink/60">({optional})</span>}
       </label>
       {children}
       {error ? (
@@ -588,9 +588,9 @@ export default function Register() {
   if (done) {
     return (
       <>
-        <PageHeader crumbs={['Jisajili']} />
+        <PageHeader crumbs={[tx('Jisajili', 'Register')]} title={tx('Usajili wa Washirika', 'Member Registration')} image="ubatizo-familia" />
         <Section tint="cream">
-          <div ref={top} className="mx-auto max-w-xl scroll-mt-24 rounded-3xl border border-line bg-white px-6 py-12 text-center shadow-card md:px-10">
+          <div ref={top} className="mx-auto max-w-xl scroll-mt-24 glass rounded-3xl px-6 py-12 text-center md:px-10">
             <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-parchment text-gold-700">
               <Icon name="check" className="h-8 w-8" strokeWidth={2.25} />
             </span>
@@ -650,29 +650,23 @@ export default function Register() {
 
   return (
     <>
-      <PageHeader crumbs={['Jisajili']} />
+      <PageHeader
+        crumbs={[tx('Jisajili', 'Register')]}
+        eyebrow={tx('Usajili wa Washirika', 'Member Registration')}
+        title={tx('Jisajili kama Mshirika', 'Register as a Member')}
+        subtitle={tx(
+          `Karibu katika familia ya ${church.name}. Jaza hatua sita fupi — inachukua takriban dakika 5.`,
+          `Welcome to the ${church.name} family. Complete six short steps — it takes about 5 minutes.`,
+        )}
+        image="ubatizo-familia"
+      />
 
       <Section tint="cream" className="!pt-10 sm:!pt-14">
         <div className="mx-auto max-w-3xl">
-          {/* kichwa + lugha */}
-          <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="mb-3 flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.24em] text-gold-600">
-                <span className="text-gold-500">✦</span>
-                {tx('Usajili wa Washirika', 'Member Registration')}
-              </p>
-              <h1 className="text-[1.9rem] font-extrabold tracking-[-0.03em] text-ink md:text-[2.5rem] md:leading-[1.1]">
-                {tx('Jisajili kama Mshirika', 'Register as a Member')}
-              </h1>
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink/60">
-                {tx(
-                  `Karibu katika familia ya ${church.name}. Jaza hatua sita fupi — inachukua takriban dakika 5.`,
-                  `Welcome to the ${church.name} family. Complete six short steps — it takes about 5 minutes.`,
-                )}
-              </p>
-            </div>
+          {/* lugha */}
+          <div className="mb-6 flex justify-end">
             <div className="flex shrink-0 items-center gap-1 self-start rounded-full border border-line bg-white p-1 sm:self-auto" role="group" aria-label="Language">
-              <Icon name="lang" className="mx-1.5 h-4 w-4 text-ink/40" />
+              <Icon name="lang" className="mx-1.5 h-4 w-4 text-ink/60" />
               {[
                 ['sw', 'Kiswahili'],
                 ['en', 'English'],
@@ -699,7 +693,7 @@ export default function Register() {
                 <span className="text-ink">
                   {tx('Hatua', 'Step')} {step + 1}/{STEPS.length} · {s[lang]}
                 </span>
-                <span className="text-ink/45">{pct}%</span>
+                <span className="text-ink/60">{pct}%</span>
               </div>
               <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-ink/10">
                 <div className="h-full bg-gold-500 transition-all duration-300" style={{ width: `${pct}%` }} />
@@ -726,7 +720,7 @@ export default function Register() {
                       />
                       <span
                         className={`mt-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] ${
-                          state === 'todo' ? 'text-ink/35' : 'text-ink'
+                          state === 'todo' ? 'text-ink/60' : 'text-ink'
                         } ${reachable ? 'group-hover:text-gold-700' : ''}`}
                       >
                         <span
@@ -735,7 +729,7 @@ export default function Register() {
                               ? 'bg-gold-500 text-ink'
                               : state === 'done'
                                 ? 'bg-ink text-cream'
-                                : 'border border-ink/20 text-ink/40'
+                                : 'border border-ink/20 text-ink/60'
                           }`}
                         >
                           {state === 'done' && i < step ? <Icon name="check" className="h-3 w-3" strokeWidth={3} /> : i + 1}
@@ -749,7 +743,7 @@ export default function Register() {
             </ol>
           </div>
 
-          <form onSubmit={onSubmit} noValidate className="rounded-3xl border border-line bg-white p-5 shadow-card sm:p-7 md:p-9">
+          <form onSubmit={onSubmit} noValidate className="glass rounded-3xl p-5 sm:p-7 md:p-9">
             {step === 0 && (
               <div className="animate-fade-up">
                 <StepTitle
@@ -769,7 +763,7 @@ export default function Register() {
                     {preview ? (
                       <img src={preview} alt="" className="h-full w-full object-cover" />
                     ) : (
-                      <Icon name="camera" className="h-7 w-7 text-ink/35" />
+                      <Icon name="camera" className="h-7 w-7 text-ink/60" />
                     )}
                   </label>
                   <div>
@@ -937,7 +931,7 @@ export default function Register() {
                 <div>
                   <p className="text-sm font-medium text-ink/85">
                     {tx('Majina ya Wategemezi', 'Names of Dependants')}{' '}
-                    <span className="text-xs font-normal text-ink/40">({optional})</span>
+                    <span className="text-xs font-normal text-ink/60">({optional})</span>
                   </p>
                   <p className="mt-0.5 text-xs text-ink/50">
                     {tx('Watoto au wengine unaowalea.', 'Children or others in your care.')}
@@ -1168,7 +1162,7 @@ export default function Register() {
                   )}
                   <FieldShell id="pledge_amount" label={tx('Kiasi cha Ahadi', 'Amount Pledged')} optional={optional} error={errors.pledge_amount}>
                     <div className="relative">
-                      <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-ink/45">
+                      <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-ink/60">
                         TSh
                       </span>
                       <input
@@ -1242,7 +1236,7 @@ export default function Register() {
                           {rows.map(([k, v]) => (
                             <div key={k} className="grid gap-0.5 py-2 text-sm sm:grid-cols-[11rem_1fr] sm:gap-4">
                               <dt className="text-ink/50">{k}</dt>
-                              <dd className={v ? 'text-ink' : 'text-ink/30'}>{v || '—'}</dd>
+                              <dd className={v ? 'text-ink' : 'text-ink/60'}>{v || '—'}</dd>
                             </div>
                           ))}
                         </dl>
@@ -1307,7 +1301,7 @@ export default function Register() {
             </div>
           </form>
 
-          <p className="mt-5 flex items-start justify-center gap-2 text-center text-xs text-ink/45">
+          <p className="mt-5 flex items-start justify-center gap-2 text-center text-xs text-ink/60">
             <Icon name="shield" className="h-4 w-4 shrink-0 text-gold-600" />
             {tx('Taarifa zako zinahifadhiwa kwa usalama na kuonwa na uongozi wa kanisa pekee.', 'Your information is stored securely and seen only by church leadership.')}
           </p>

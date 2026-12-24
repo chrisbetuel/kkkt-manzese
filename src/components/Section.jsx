@@ -1,12 +1,12 @@
 export function Section({ children, className = '', tint = 'cream', id }) {
   const bg = {
-    cream: 'bg-cream',
-    white: 'bg-white',
-    parchment: 'bg-parchment',
+    cream: 'tint-mist',
+    white: 'tint-light',
+    parchment: 'tint-gold',
     navy: 'bg-navy-950 text-cream',
   }[tint]
   return (
-    <section id={id} className={`py-14 sm:py-20 md:py-28 ${bg} ${className}`}>
+    <section id={id} className={`py-12 sm:py-16 md:py-20 ${bg} ${className}`}>
       <div className="container-x">{children}</div>
     </section>
   )
@@ -14,7 +14,7 @@ export function Section({ children, className = '', tint = 'cream', id }) {
 
 export function SectionTitle({ eyebrow, title, intro, center = false, invert = false }) {
   return (
-    <div className={`${center ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl'} mb-10 sm:mb-14`}>
+    <div data-reveal="lines" className={`${center ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl'} mb-8 sm:mb-11`}>
       {eyebrow && (
         <p
           className={`mb-3 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.22em] ${

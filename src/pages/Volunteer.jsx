@@ -13,7 +13,7 @@ export default function Volunteer() {
         eyebrow="Kujitolea"
         title="Toa muda na kipawa chako"
         subtitle="&ldquo;Kila mmoja na atumie kipawa alichopewa kwa kuhudumiana.&rdquo; — 1 Petro 4:10"
-        image="https://images.unsplash.com/photo-1466629437334-b4f6603563c5?auto=format&fit=crop&w=1600&q=75"
+        image="baba-na-mtoto"
       />
 
       <Section tint="cream">
@@ -24,7 +24,7 @@ export default function Volunteer() {
               {volunteerAreas.map((a) => (
                 <div
                   key={a}
-                  className="flex items-center gap-3 rounded-xl border border-navy-100 bg-white p-4 text-sm text-navy-700"
+                  className="glass flex items-center gap-3 rounded-xl p-4 text-sm text-navy-700"
                 >
                   <Icon name="hands" className="h-5 w-5 shrink-0 text-gold-600" />
                   {a}

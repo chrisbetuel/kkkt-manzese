@@ -13,7 +13,7 @@ export default function Involve() {
         eyebrow="Shiriki Nasi"
         title="Kuna nafasi kwa ajili yako"
         subtitle="Chagua namna unavyotaka kushiriki."
-        image="https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=1600&q=75"
+        image="washirika"
       />
 
       <Section tint="cream">
@@ -24,7 +24,7 @@ export default function Involve() {
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {involveOptions.map((o) => (
             <Link key={o.to} to={o.to} className="card group flex flex-col">
-              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy-900 text-gold-400">
+              <span className="icon-tile h-12 w-12 rounded-xl">
                 <Icon name={o.icon} className="h-6 w-6" />
               </span>
               <h3 className="mt-4 text-lg font-semibold">{o.title}</h3>

@@ -10,47 +10,69 @@ import { useMeta } from '../lib/prefs.jsx'
 
 const WRAP = 'container-x'
 
-// picha za hero hubadilika kila sekunde 3
-const SLIDE_MS = 3000
+// picha za hero hubadilika taratibu
+const SLIDE_MS = 7000
 
-/** Picha zinazopishana kwa kufifia, na zoom ndogo kwenye picha inayoonekana. */
-function HeroSlides({ className = '', sizes = '100vw' }) {
+/** Picha zinazopishana kwa kufifia. Kila picha hupakiwa muda mfupi kabla ya kuonyeshwa. */
+function HeroSlides() {
   const [i, setI] = useState(0)
+  const [loaded, setLoaded] = useState(1) // idadi ya picha zilizoruhusiwa kupakiwa
+  const [playing, setPlaying] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
 
   useEffect(() => {
-    const t = setInterval(() => setI((n) => (n + 1) % HERO_SLIDES.length), SLIDE_MS)
+    // picha inayofuata iwe tayari kabla ya zamu yake
+    const t = setTimeout(() => setLoaded((n) => Math.max(n, Math.min(i + 2, HERO_SLIDES.length))), 2500)
+    return () => clearTimeout(t)
+  }, [i])
+
+  useEffect(() => {
+    if (!playing) return
+    const t = setInterval(() => !document.hidden && setI((n) => (n + 1) % HERO_SLIDES.length), SLIDE_MS)
     return () => clearInterval(t)
-  }, [])
+  }, [playing, i])
+
+  const show = (n) => {
+    setLoaded((x) => Math.max(x, n + 1))
+    setI(n)
+  }
 
   return (
-    <div className={`relative overflow-hidden ${className}`}>
-      {HERO_SLIDES.map((name, n) => (
-        <img
-          key={name}
-          src={photo(name)}
-          srcSet={`${photo(name, true)} 800w, ${photo(name)} 1600w`}
-          sizes={sizes}
-          alt=""
-          loading={n === 0 ? 'eager' : 'lazy'}
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-in-out ${
-            n === i ? 'opacity-100 motion-safe:animate-kenburns' : 'opacity-0'
-          }`}
-        />
-      ))}
-      <div className="absolute bottom-5 left-1/2 z-10 flex -translate-x-1/2 gap-1.5 lg:bottom-auto lg:left-auto lg:right-8 lg:top-1/2 lg:-translate-y-1/2 lg:translate-x-0 lg:flex-col">
-        {HERO_SLIDES.map((name, n) => (
-          <button
+    <>
+      <div aria-hidden className="absolute inset-0 -z-20 overflow-hidden">
+        {HERO_SLIDES.slice(0, loaded).map((name, n) => (
+          <img
             key={name}
-            type="button"
-            onClick={() => setI(n)}
-            aria-label={`Picha ${n + 1}`}
-            className={`rounded-full bg-white shadow transition-all ${
-              n === i ? 'h-2 w-6 lg:h-6 lg:w-2' : 'h-2 w-2 opacity-60 hover:opacity-100'
+            src={photo(name)}
+            srcSet={`${photo(name, true)} 800w, ${photo(name)} 1600w`}
+            sizes="(min-width: 1024px) 70vw, 100vw"
+            alt=""
+            decoding="async"
+            className={`absolute inset-y-0 right-0 h-full w-full object-cover object-[50%_25%] transition-opacity duration-[1600ms] ease-in-out lg:w-[72%] ${
+              n === i ? 'opacity-100 motion-safe:animate-kenburns' : 'opacity-0'
             }`}
           />
         ))}
       </div>
-    </div>
+      <div className="absolute bottom-5 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1">
+        {HERO_SLIDES.map((name, n) => (
+          <button key={name} type="button" onClick={() => show(n)} aria-label={`Picha ${n + 1}`} aria-current={n === i} className="group flex h-8 items-center px-1">
+            <span className={`block h-1.5 rounded-full transition-all duration-500 ${n === i ? 'w-7 bg-gold-400' : 'w-2 bg-white/50 group-hover:bg-white'}`} />
+          </button>
+        ))}
+        <button
+          type="button"
+          onClick={() => setPlaying((p) => !p)}
+          aria-label={playing ? 'Simamisha picha' : 'Endesha picha'}
+          className="ml-1 flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition-colors hover:bg-white/25"
+        >
+          {playing ? (
+            <span className="flex gap-[3px]"><span className="h-2.5 w-[3px] rounded bg-current" /><span className="h-2.5 w-[3px] rounded bg-current" /></span>
+          ) : (
+            <Icon name="play" className="h-3.5 w-3.5" />
+          )}
+        </button>
+      </div>
+    </>
   )
 }
 
@@ -87,8 +109,8 @@ function dateBox(label = '') {
 
 function Chip({ icon, children }) {
   return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-2 text-[13px] font-medium text-ink shadow-[0_4px_14px_-8px_rgba(14,35,68,0.25)]">
-      <Icon name={icon} className="h-4 w-4 text-gold-600" />
+    <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-2 text-[13px] font-medium text-white">
+      <Icon name={icon} className="h-4 w-4 text-gold-300" />
       {children}
     </span>
   )
@@ -106,32 +128,29 @@ export default function Home() {
   return (
     <>
       {/* ---------------- HERO ---------------- */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-parchment via-white to-white">
-        {/* picha upande wa kulia, inafifia kuelekea kushoto */}
-        <div className="absolute inset-y-0 right-0 hidden w-[58%] lg:block">
-          <HeroSlides className="h-full w-full" sizes="58vw" />
-          <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-r from-parchment via-parchment/40 to-transparent" />
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white to-transparent" />
-        </div>
+      <section data-no-reveal className="relative isolate overflow-hidden bg-navy-950 text-white">
+        <HeroSlides />
+        <div aria-hidden className="hero-shade absolute inset-0 -z-10" />
+        <div aria-hidden className="glow glow-gold -left-40 -top-40 -z-10 h-[34rem] w-[34rem]" />
+        <div aria-hidden className="glow glow-blue -bottom-52 left-1/3 -z-10 h-[30rem] w-[30rem]" />
 
-        <div className={`relative ${WRAP} pb-14 pt-12 sm:pt-16 lg:pb-20 lg:pt-20`}>
-          <div className="max-w-xl animate-fade-up">
-            <p className="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-ink">
+        <div className={`relative ${WRAP} pb-20 pt-14 sm:pt-20 lg:pb-24 lg:pt-24`}>
+          <div className="stagger-in max-w-xl">
+            <p className="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-gold-300">
               {church.name}
               <span className="h-1.5 w-1.5 rounded-full bg-gold-500" />
-              <span className="text-ink/70">{church.parish}</span>
+              <span className="text-white/75">{church.parish}</span>
             </p>
 
-            <h1 className="mt-5 text-[clamp(2.5rem,6.4vw,4.4rem)] font-extrabold leading-[1.03] tracking-[-0.035em] text-ink">
-              Karibu Nyumbani
-              <br />
-              kwa Bwana
+            <h1 className="mt-5 text-[clamp(2.5rem,6.4vw,4.6rem)] font-extrabold leading-[1.03] tracking-[-0.035em] !text-white">
+              <span className="line"><span>Karibu Nyumbani</span></span>
+              <span className="line"><span>kwa Bwana</span></span>
             </h1>
-            <p className="mt-1 font-script text-[clamp(2rem,4.6vw,3rem)] leading-tight text-gold-600">
+            <p className="mt-1 font-script text-[clamp(2rem,4.6vw,3rem)] leading-tight text-gold-300">
               Tukue pamoja katika Kristo
             </p>
 
-            <p className="mt-5 max-w-lg text-[15.5px] leading-relaxed text-soft">
+            <p className="mt-5 max-w-lg text-[15.5px] leading-relaxed text-white/80 sm:text-base">
               {church.tagline}. Jiunge nasi kwenye ibada, ushirika na huduma hapa Manzese, Dar es Salaam.
             </p>
 
@@ -140,65 +159,61 @@ export default function Home() {
               <Chip icon="clock">Ibada kila Jumapili</Chip>
             </div>
 
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link to="/ratiba" className="btn-primary">
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link to="/ratiba" className="btn-gold">
                 Ratiba ya Ibada
                 <Icon name="arrow" className="h-4 w-4" />
               </Link>
-              <Link to="/tazama" className="btn-navy">
-                <Icon name="play" className="h-4 w-4 text-gold-600" />
+              <Link to="/tazama" className="btn-outline">
+                <Icon name="play" className="h-4 w-4 text-gold-300" />
                 Tazama Ibada
               </Link>
             </div>
           </div>
 
-          {/* picha kwa simu */}
-          <HeroSlides className="mt-10 aspect-[16/10] w-full rounded-3xl shadow-card lg:hidden" />
-
-
-          {/* vipande vinavyoelea juu ya picha */}
-          <div aria-hidden className="pointer-events-none absolute right-8 top-16 hidden animate-float items-center gap-3 rounded-2xl border border-white/70 bg-white/90 px-4 py-3 shadow-chip backdrop-blur lg:flex xl:right-16">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-parchment text-gold-600">
+          {/* vipande vya kioo vinavyoelea juu ya picha */}
+          <div aria-hidden className="glass-dark floaty pointer-events-none absolute right-8 top-20 hidden items-center gap-3 rounded-2xl px-4 py-3 lg:flex">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gold-500 text-ink">
               <Icon name="calendar" className="h-5 w-5" />
             </span>
             <span className="leading-tight">
-              <span className="block text-[11px] text-soft">Ibada za Jumapili</span>
-              <span className="block text-sm font-bold text-ink">
+              <span className="block text-[11px] text-white/70">Ibada za Jumapili</span>
+              <span className="block text-sm font-bold text-white">
                 {sundays[0]?.time || 'Kila Jumapili'}
               </span>
             </span>
           </div>
           {upcoming.length > 0 && (
-            <div aria-hidden className="pointer-events-none absolute bottom-40 right-[30%] hidden items-center gap-3 rounded-2xl border border-white/70 bg-white/90 px-4 py-3 shadow-chip backdrop-blur lg:flex" style={{ animation: 'float 6s ease-in-out 1s infinite' }}>
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-ink text-gold-300">
+            <div aria-hidden className="glass-dark floaty pointer-events-none absolute right-[17%] top-[46%] hidden items-center gap-3 rounded-2xl px-4 py-3 lg:flex" style={{ animationDelay: '-4s' }}>
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 text-gold-300">
                 <Icon name="spark" className="h-5 w-5" />
               </span>
               <span className="leading-tight">
-                <span className="block text-sm font-bold text-ink">Matukio {events.length}</span>
-                <span className="block text-[11px] text-soft">Yanayokuja kanisani</span>
+                <span className="block text-sm font-bold text-white">Matukio {events.length}</span>
+                <span className="block text-[11px] text-white/70">Yanayokuja kanisani</span>
               </span>
             </div>
           )}
 
-          {/* upau wa taarifa (kama upau wa kutafuta) */}
-          <div className="relative mt-10 grid gap-2 rounded-3xl border border-line bg-white p-2.5 shadow-card sm:grid-cols-[1fr_1fr_auto] lg:mt-14 lg:max-w-3xl">
+          {/* upau wa taarifa */}
+          <div className="glass-dark animate-fade-up relative mt-10 grid gap-2 rounded-3xl p-2.5 [animation-delay:0.5s] sm:grid-cols-[1fr_1fr_auto] lg:mt-14 lg:max-w-3xl">
             <div className="flex items-center gap-3 rounded-2xl px-4 py-3">
-              <Icon name="clock" className="h-5 w-5 shrink-0 text-ink" />
+              <Icon name="clock" className="h-5 w-5 shrink-0 text-gold-300" />
               <span className="min-w-0 leading-tight">
-                <span className="block text-[13px] font-bold text-ink">Ibada za Jumapili</span>
-                <span className="block truncate text-[12.5px] text-soft">
-                  {sundays.length ? sundays.map((s) => s.time).join(' · ') : 'Tazama ratiba'}
+                <span className="block text-[13px] font-bold text-white">Ibada za Jumapili</span>
+                <span className="block truncate text-[12.5px] text-white/70">
+                  {sundays.length ? [...new Set(sundays.map((s) => s.time))].join(' · ') : 'Tazama ratiba'}
                 </span>
               </span>
             </div>
-            <div className="flex items-center gap-3 rounded-2xl px-4 py-3 sm:border-l sm:border-line">
-              <Icon name="pin" className="h-5 w-5 shrink-0 text-ink" />
+            <div className="flex items-center gap-3 rounded-2xl px-4 py-3 sm:border-l sm:border-white/15">
+              <Icon name="pin" className="h-5 w-5 shrink-0 text-gold-300" />
               <span className="min-w-0 leading-tight">
-                <span className="block text-[13px] font-bold text-ink">Mahali</span>
-                <span className="block truncate text-[12.5px] text-soft">Manzese, Dar es Salaam</span>
+                <span className="block text-[13px] font-bold text-white">Mahali</span>
+                <span className="block truncate text-[12.5px] text-white/70">Manzese, Dar es Salaam</span>
               </span>
             </div>
-            <Link to="/jisajili" className="btn-primary !py-3">
+            <Link to="/jisajili" className="btn-gold !py-3">
               <Icon name="userPlus" className="h-4 w-4" />
               Jisajili
             </Link>
@@ -209,10 +224,10 @@ export default function Home() {
       <LiveAndWord />
 
       {/* ---------------- KARIBU + KADI NDEFU ---------------- */}
-      <section className="bg-white pb-16 pt-4 sm:pb-24">
+      <section className="tint-light pb-14 pt-4 sm:pb-20">
         <div className={`${WRAP} grid gap-4 lg:grid-cols-[1.45fr_1fr]`}>
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy-50 via-parchment to-gold-100 p-7 shadow-card sm:p-10">
-            <div aria-hidden className="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-gold-200/50 blur-2xl" />
+          <div className="glass-gold relative overflow-hidden rounded-3xl p-7 sm:p-10">
+            <div aria-hidden className="glow glow-gold -right-16 -top-16 h-72 w-72" />
             <p className="relative flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.2em] text-gold-700">
               <span className="h-[2px] w-7 rounded-full bg-gold-500" />
               Usajili wa Washirika
@@ -242,23 +257,23 @@ export default function Home() {
               <Link
                 key={f.to}
                 to={f.to}
-                className="group relative flex min-h-[260px] flex-col items-center justify-between overflow-hidden rounded-3xl bg-ink py-5 text-white shadow-card sm:min-h-[340px]"
+                className="lift group relative flex min-h-[260px] flex-col items-center justify-between overflow-hidden rounded-3xl border border-white/10 bg-ink py-5 text-white shadow-card sm:min-h-[340px]"
               >
                 <img
                   src={f.image}
                   alt=""
                   loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover opacity-55 transition-transform duration-500 group-hover:scale-105"
+                  className="absolute inset-0 h-full w-full object-cover opacity-70 transition-transform duration-700 group-hover:scale-110"
                 />
                 <span className="absolute inset-0 bg-gradient-to-b from-ink/30 via-ink/40 to-ink/85" />
-                <span className="relative flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-white/15 backdrop-blur">
+                <span className="relative flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-navy-950/50 text-gold-300">
                   <Icon name={f.icon} className="h-5 w-5" />
                 </span>
                 <span className="relative rotate-180 text-base font-bold tracking-tight [writing-mode:vertical-rl] sm:text-lg">
                   {f.title}
                 </span>
                 <span className="relative text-[11px] font-semibold tracking-[0.2em] text-white/70">
-                  {String(i + 2).padStart(2, '0')}
+                  {String(i + 1).padStart(2, '0')}
                 </span>
               </Link>
             ))}
@@ -269,8 +284,8 @@ export default function Home() {
       {/* ---------------- MATUKIO ---------------- */}
       {upcoming.length > 0 && (
         <Section tint="cream">
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-4 sm:mb-12">
-            <div className="max-w-2xl">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4 sm:mb-11">
+            <div data-reveal="lines" className="max-w-2xl">
               <p className="mb-3 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.22em] text-gold-700">
                 <span className="h-[2px] w-7 rounded-full bg-gold-500" />
                 Matukio
@@ -291,14 +306,14 @@ export default function Home() {
               return (
                 <article
                   key={e.slug || e.title}
-                  className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition-shadow hover:shadow-card"
+                  className="glass lift group flex flex-col overflow-hidden rounded-2xl"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-parchment to-navy-50">
                     <img
                       src={e.image || upcomingPhotos[idx]}
                       alt=""
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                     <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-ink/35 to-transparent" />
                     {e.tag && (
@@ -356,7 +371,7 @@ export default function Home() {
             <div className="absolute inset-x-[16%] top-1/2 h-[2px] -translate-y-1/2 bg-gold-300" />
             <div className="relative flex justify-around">
               {steps.map((_, i) => (
-                <span key={i} className="flex h-11 w-11 items-center justify-center rounded-full bg-ink text-sm font-bold text-gold-300 ring-4 ring-white">
+                <span key={i} className="flex h-11 w-11 items-center justify-center rounded-full bg-ink text-sm font-bold text-gold-300 shadow-chip">
                   {String(i + 1).padStart(2, '0')}
                 </span>
               ))}
@@ -367,12 +382,12 @@ export default function Home() {
               <Link
                 key={s.to}
                 to={s.to}
-                className="group relative overflow-hidden rounded-3xl border border-line bg-white p-7 transition-shadow hover:shadow-card"
+                className="glass lift group relative overflow-hidden rounded-3xl p-7"
               >
-                <span className="absolute right-6 top-4 text-5xl font-extrabold tracking-tight text-gold-200">
+                <span className="absolute right-6 top-4 text-5xl font-extrabold tracking-tight text-gold-500/25">
                   {String(i + 1).padStart(2, '0')}
                 </span>
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-parchment text-gold-700">
+                <span className="icon-tile h-12 w-12 rounded-2xl">
                   <Icon name={s.icon} className="h-6 w-6" />
                 </span>
                 <h3 className="mt-5 text-lg font-bold">{s.title}</h3>
@@ -397,7 +412,7 @@ export default function Home() {
             <li key={l.to}>
               <Link
                 to={l.to}
-                className="group flex items-center gap-4 rounded-2xl border border-line bg-white px-4 py-4 transition-all hover:-translate-y-0.5 hover:border-gold-300 hover:shadow-card"
+                className="glass lift group flex items-center gap-4 rounded-2xl px-4 py-4"
               >
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-parchment text-xs font-bold tabular-nums text-gold-700">
                   {String(i + 1).padStart(2, '0')}
@@ -422,14 +437,16 @@ export default function Home() {
               <Link
                 to={a.slug ? `/habari/${a.slug}` : '/habari'}
                 key={a.slug || a.title}
-                className="flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition-shadow hover:shadow-card"
+                className="glass lift group flex flex-col overflow-hidden rounded-2xl"
               >
-                <img
-                  src={a.image || newsPhotos[i]}
-                  alt={a.title}
-                  loading="lazy"
-                  className="aspect-[16/9] w-full object-cover"
-                />
+                <div className="aspect-[16/9] overflow-hidden bg-navy-100">
+                  <img
+                    src={a.image || newsPhotos[i]}
+                    alt={a.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
                 <div className="flex flex-1 flex-col p-5">
                   <p className="text-[12px] font-semibold text-gold-700">{a.date}</p>
                   <h3 className="mt-1 text-base font-bold">{a.title}</h3>

@@ -18,6 +18,7 @@ export default function Live() {
   return (
     <>
       <PageIntro
+        image="mahubiri-mimbari"
         crumbs={[t('Ibada', 'Worship'), t('Tazama', 'Watch')]}
         eyebrow={t('Ibada Mtandaoni', 'Online Worship')}
         title={t('Abudu pamoja nasi popote ulipo', 'Worship with us wherever you are')}
@@ -27,7 +28,7 @@ export default function Live() {
         )}
       />
 
-      <Section tint="white" className="!pt-0">
+      <Section tint="white" className="!pt-10 sm:!pt-14">
         {loading ? (
           <Loading rows={1} />
         ) : data?.isLive ? (
@@ -48,7 +49,7 @@ export default function Live() {
             )}
           </div>
         ) : (
-          <div className="grid gap-4 rounded-3xl border border-line bg-parchment p-6 sm:grid-cols-[1fr_auto] sm:items-center sm:p-8">
+          <div className="grid glass-gold gap-4 rounded-3xl p-6 sm:grid-cols-[1fr_auto] sm:items-center sm:p-8">
             <div>
               <p className="flex items-center gap-2 text-sm font-bold text-ink">
                 <Icon name="live" className="h-5 w-5 text-gold-700" />
@@ -80,7 +81,7 @@ export default function Live() {
             <h2 className="text-xl font-extrabold">{t('Ratiba ya ibada', 'Service times')}</h2>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {services.map((s, i) => (
-                <li key={i} className="flex items-center gap-3 rounded-2xl border border-line bg-white px-4 py-3">
+                <li key={i} className="flex items-center gap-3 glass rounded-2xl px-4 py-3">
                   <Icon name="clock" className="h-5 w-5 text-gold-600" />
                   <span>
                     <span className="block text-sm font-bold">{s.name}</span>
@@ -100,7 +101,7 @@ export default function Live() {
         {data?.recordings?.length ? (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {data.recordings.map((s) => (
-              <Link key={s.slug} to={`/mahubiri/${s.slug}`} className="group overflow-hidden rounded-2xl border border-line bg-white transition-shadow hover:shadow-card">
+              <Link key={s.slug} to={`/mahubiri/${s.slug}`} className="glass lift group overflow-hidden rounded-2xl">
                 <div className="relative aspect-video bg-navy-950">
                   <Poster thumb={s.thumbnail} link={s.link} />
                   <span className="absolute inset-0 flex items-center justify-center bg-ink/20 transition-colors group-hover:bg-ink/35">

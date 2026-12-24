@@ -98,8 +98,8 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b bg-white/95 backdrop-blur transition-shadow ${
-        scrolled ? 'border-line shadow-[0_6px_24px_-14px_rgba(14,35,68,0.25)]' : 'border-transparent'
+      className={`sticky top-0 z-50 border-b bg-white/80 backdrop-blur-xl transition-[box-shadow,border-color] duration-300 ${
+        scrolled ? 'border-gold-300/50 shadow-[0_12px_32px_-20px_rgba(14,35,68,0.45)]' : 'border-transparent'
       }`}
     >
       {/* upau wa juu: vitendo vikuu + mapendeleo (kompyuta) */}
@@ -144,7 +144,7 @@ export default function Navbar() {
                     <Icon name="next" className={`h-3 w-3 transition-transform ${menu === g.sw ? '-rotate-90' : 'rotate-90'}`} />
                   </button>
                   {menu === g.sw && (
-                    <ul className="absolute left-1/2 top-full z-50 mt-3 w-64 -translate-x-1/2 rounded-2xl border border-line bg-white p-2 shadow-card">
+                    <ul className="pop-in absolute left-1/2 top-full z-50 mt-3 w-64 -translate-x-1/2 rounded-2xl border border-line bg-white p-2 shadow-card">
                       {g.items.map((i) => (
                         <li key={i.to}>
                           <NavLink
@@ -218,7 +218,7 @@ export default function Navbar() {
                 key={c.to}
                 to={c.to}
                 className={`flex flex-col items-center gap-1 rounded-2xl px-2 py-3 text-center text-[12px] font-bold ${
-                  i === 0 ? 'bg-ink text-white' : 'border border-line text-ink'
+                  i === 0 ? 'bg-ink text-white' : 'glass text-ink'
                 }`}
               >
                 <Icon name={['userPlus', 'play', 'hands'][i]} className="h-5 w-5" />
@@ -244,7 +244,7 @@ export default function Navbar() {
                       <Icon name="next" className={`h-4 w-4 text-gold-500 transition-transform ${expanded === g.sw ? '-rotate-90' : 'rotate-90'}`} />
                     </button>
                     {expanded === g.sw && (
-                      <ul className="mb-1 ml-4 border-l-2 border-gold-200 pl-2">
+                      <ul className="pop-in mb-1 ml-4 border-l-2 border-gold-200 pl-2">
                         {g.items.map((i) => (
                           <li key={i.to}>
                             <NavLink

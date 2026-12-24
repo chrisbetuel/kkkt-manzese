@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import PageHeader from '../components/PageHeader.jsx'
-import { Section, SectionTitle } from '../components/Section.jsx'
+import { Section } from '../components/Section.jsx'
 import Icon from '../components/Icon.jsx'
 import { Embed } from '../components/Media.jsx'
 import { useGallery } from '../content.jsx'
@@ -27,7 +27,7 @@ function AlbumCard({ a }) {
   return (
     <Link to={`/matunzio/${a.slug}`} className="group block">
       <span className="ml-5 block h-3 w-24 rounded-t-xl bg-gold-300 transition-colors group-hover:bg-gold-400" />
-      <div className="overflow-hidden rounded-2xl rounded-tl-none border border-line bg-white shadow-soft transition-all group-hover:-translate-y-1 group-hover:shadow-card">
+      <div className="overflow-hidden glass rounded-2xl rounded-tl-none shadow-soft transition-transform duration-300 group-hover:-translate-y-1">
         <div className="relative aspect-[4/3] overflow-hidden bg-parchment">
           {a.cover ? (
             <img
@@ -70,12 +70,6 @@ function AlbumList({ albums, loading }) {
 
   return (
     <Section tint="cream">
-      <SectionTitle
-        eyebrow="Matunzio"
-        title="Albamu za picha na video"
-        intro="Chagua albamu kufungua picha na video za ibada, matukio na huduma za usharika."
-      />
-
       {years.length > 1 && (
         <div className="mb-8 flex flex-wrap gap-2">
           {['Zote', ...years].map((y) => (
@@ -105,7 +99,7 @@ function AlbumList({ albums, loading }) {
           ))}
         </div>
       ) : (
-        <p className="rounded-2xl border border-line bg-white p-6 text-sm text-soft">Bado hakuna albamu.</p>
+        <p className="glass rounded-2xl p-6 text-sm text-soft">Bado hakuna albamu.</p>
       )}
     </Section>
   )
@@ -166,20 +160,11 @@ function AlbumView({ album }) {
 
   return (
     <Section tint="cream" className="!pt-10 sm:!pt-14">
+      <div className="flex flex-wrap items-center justify-between gap-4">
       <Link to="/matunzio" className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3.5 py-1.5 text-[13px] font-semibold text-ink/75 hover:border-gold-400 hover:text-ink">
         <Icon name="back" className="h-4 w-4" />
         Albamu zote
       </Link>
-
-      <div className="mt-6 flex flex-wrap items-end justify-between gap-5">
-        <div className="max-w-2xl">
-          <p className="mb-3 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.22em] text-gold-700">
-            <span className="h-[2px] w-7 rounded-full bg-gold-500" />
-            {album.date ? monthYear(album.date) : 'Albamu'}
-          </p>
-          <h1 className="text-[1.9rem] font-extrabold leading-[1.1] tracking-[-0.03em] text-ink md:text-[2.5rem]">{album.title}</h1>
-          {album.description && <p className="mt-3 text-[15px] leading-relaxed text-soft">{album.description}</p>}
-        </div>
 
         <div className="flex rounded-full border border-line bg-white p-1 shadow-soft" role="tablist" aria-label="Aina ya maudhui">
           {tabs.map((t) => (
@@ -216,14 +201,14 @@ function AlbumView({ album }) {
         ) : album.videos.length ? (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {album.videos.map((v, i) => (
-              <figure key={v.url + i} className="overflow-hidden rounded-2xl border border-line bg-white p-3">
+              <figure key={v.url + i} className="overflow-hidden glass rounded-2xl p-3">
                 <Embed link={v.url} title={v.caption || album.title} />
                 {v.caption && <figcaption className="px-1 pb-1 pt-3 text-sm font-semibold text-ink">{v.caption}</figcaption>}
               </figure>
             ))}
           </div>
         ) : (
-          <div className="flex flex-col items-center rounded-2xl border border-dashed border-gold-300 bg-white px-6 py-14 text-center">
+          <div className="flex flex-col items-center glass rounded-2xl border-dashed px-6 py-14 text-center">
             <span className="flex h-14 w-14 items-center justify-center rounded-full bg-parchment text-gold-600">
               <Icon name="play" className="h-6 w-6" />
             </span>
@@ -247,7 +232,13 @@ export default function Gallery() {
 
   return (
     <>
-      <PageHeader crumbs={album ? ['Matunzio', album.title] : ['Matunzio']} />
+      <PageHeader
+        crumbs={album ? ['Matunzio', album.title] : ['Matunzio']}
+        eyebrow={album ? (album.date ? monthYear(album.date) : 'Albamu') : undefined}
+        title={album ? album.title : 'Albamu za picha na video'}
+        subtitle={album ? album.description : 'Chagua albamu kufungua picha na video za ibada, matukio na huduma za usharika.'}
+        image="ubatizo-familia"
+      />
       {!slug ? (
         <AlbumList albums={albums} loading={loading} />
       ) : album ? (
@@ -257,7 +248,7 @@ export default function Gallery() {
           {loading ? (
             <div className="h-64 animate-pulse rounded-2xl bg-white" />
           ) : (
-            <div className="rounded-2xl border border-line bg-white p-8 text-center">
+            <div className="glass rounded-2xl p-8 text-center">
               <p className="font-semibold text-ink">Albamu haikupatikana.</p>
               <Link to="/matunzio" className="btn-primary mt-5">
                 Albamu zote

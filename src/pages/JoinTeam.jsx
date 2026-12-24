@@ -13,7 +13,7 @@ export default function JoinTeam() {
         eyebrow="Jiunge na Timu"
         title="Tumia kipawa chako katika huduma"
         subtitle="Jiunge na kwaya au timu ya huduma."
-        image="https://images.unsplash.com/photo-1445445290350-18a3b86e0b5a?auto=format&fit=crop&w=1600&q=75"
+        image="mchungaji-madhabahu"
       />
 
       <Section tint="cream">
@@ -21,7 +21,7 @@ export default function JoinTeam() {
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {choirs.map((c) => (
             <div key={c.value} className="card">
-              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy-900 text-gold-400">
+              <span className="icon-tile h-12 w-12 rounded-xl">
                 <Icon name="music" className="h-6 w-6" />
               </span>
               <h3 className="mt-4 text-lg font-semibold">{c.label}</h3>

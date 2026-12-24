@@ -31,7 +31,7 @@ export default function Lightbox({ src, alt = '', caption = '', onClose }) {
       >
         <Icon name="x" className="h-5 w-5" />
       </button>
-      <figure className="max-h-[88vh] max-w-3xl" onClick={(e) => e.stopPropagation()}>
+      <figure className="pop-in max-h-[88vh] max-w-3xl" onClick={(e) => e.stopPropagation()}>
         <img src={src} alt={alt} className="mx-auto max-h-[80vh] w-auto object-contain" />
         {caption && (
           <figcaption className="mt-3 text-center text-xs uppercase tracking-[0.14em] text-navy-300">
