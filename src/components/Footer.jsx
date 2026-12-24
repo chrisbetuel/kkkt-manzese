@@ -31,7 +31,7 @@ export default function Footer() {
   const sundays = services.filter((s) => s.day === 'Jumapili').slice(0, 3)
 
   return (
-    <footer className="relative isolate overflow-hidden bg-gradient-to-b from-navy-900 to-navy-950 text-cream">
+    <footer className="relative isolate glass-footer overflow-hidden text-cream">
       <div aria-hidden className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-gold-500 to-transparent" />
       <div aria-hidden className="glow glow-gold -right-40 -top-40 -z-10 h-[30rem] w-[30rem] opacity-60" />
       <div aria-hidden className="glow glow-blue -bottom-52 -left-40 -z-10 h-[32rem] w-[32rem] opacity-70" />

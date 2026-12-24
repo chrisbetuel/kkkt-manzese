@@ -98,7 +98,7 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b bg-white/80 backdrop-blur-xl transition-[box-shadow,border-color] duration-300 ${
+      className={`sticky top-0 z-50 glass-nav border-b transition-[box-shadow,border-color] duration-300 ${
         scrolled ? 'border-gold-300/50 shadow-[0_12px_32px_-20px_rgba(14,35,68,0.45)]' : 'border-transparent'
       }`}
     >
@@ -144,7 +144,7 @@ export default function Navbar() {
                     <Icon name="next" className={`h-3 w-3 transition-transform ${menu === g.sw ? '-rotate-90' : 'rotate-90'}`} />
                   </button>
                   {menu === g.sw && (
-                    <ul className="pop-in absolute left-1/2 top-full z-50 mt-3 w-64 -translate-x-1/2 rounded-2xl border border-line bg-white p-2 shadow-card">
+                    <ul className="pop-in absolute left-1/2 top-full z-50 mt-3 w-64 -translate-x-1/2 glass-menu rounded-2xl p-2">
                       {g.items.map((i) => (
                         <li key={i.to}>
                           <NavLink
@@ -207,7 +207,7 @@ export default function Navbar() {
 
       {/* menyu ya simu */}
       <div
-        className={`fixed inset-x-0 top-[72px] z-40 overflow-y-auto border-b border-line bg-white transition-all duration-300 xl:hidden ${
+        className={`fixed inset-x-0 top-[72px] z-40 overflow-y-auto glass-sheet border-b transition-all duration-300 xl:hidden ${
           open ? 'visible h-[calc(100dvh-72px)] opacity-100' : 'invisible h-0 opacity-0'
         }`}
       >

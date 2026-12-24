@@ -123,7 +123,7 @@ function PhotoViewer({ photos, index, title, onChange, onClose }) {
   const nav = 'absolute top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/25'
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-navy-950/95 p-4" onClick={onClose} role="dialog" aria-modal="true">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center glass-overlay p-4" onClick={onClose} role="dialog" aria-modal="true">
       <button className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/25" onClick={onClose} aria-label="Funga">
         <Icon name="x" className="h-5 w-5" />
       </button>

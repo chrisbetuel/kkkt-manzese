@@ -104,8 +104,8 @@ export default function Devotions() {
         </p>
       </header>
 
-      <article className="floaty relative mx-auto mt-9 max-w-3xl rounded-[30px] border border-white/25 bg-white/15 p-2 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.75),0_0_70px_-20px_rgba(229,185,114,0.45)] backdrop-blur-md sm:mt-12 sm:p-3">
-        <div className="rounded-[22px] border border-gold-300/70 bg-gradient-to-b from-parchment to-white to-60% px-5 py-9 sm:px-12 sm:py-12">
+      <article className="floaty relative mx-auto mt-9 max-w-3xl rounded-[30px] border border-white/25 bg-white/15 p-2 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.75),0_0_70px_-20px_rgba(229,185,114,0.45)] backdrop-blur-xl sm:mt-12 sm:p-3">
+        <div className="rounded-[22px] border border-gold-300/70 glass-paper px-5 py-9 sm:px-12 sm:py-12">
           {loading ? (
             <div className="min-h-[320px] animate-pulse space-y-4" role="status" aria-label={t('Inapakia', 'Loading')}>
               <div className="mx-auto h-6 w-11/12 rounded bg-gold-100" />
