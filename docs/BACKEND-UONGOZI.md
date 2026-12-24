@@ -61,6 +61,7 @@ Also in the live data:
 - Ministry names: remove the abbreviations "(UWAKKKT)" and "(UKVKKKT)".
 - Ministry "Uinjilisti", schedule: "Jumanne, Ijumaa na Jumamosi · Saa 1:30 usiku".
 - Ministries "Diakonia" and "Umoja wa Wanaume": deactivate them and hide them from the site. Do not delete them, because member records may refer to them.
+- Jumuiya (Admin → Jumuiya, currently empty): add Kanisani, Kagera, Kanani, Midizini, Sayuni, Bethlehemu, Amani kwa Mtogole, Tandale Sokoni, Manzese Kati, Ukombozi, Nazareti. The website shows this list until the first one is saved in the admin, then only the admin's list, so add all 11 together.
 - Announcement "Kikao cha Halmashauri ya Usharika" becomes "Kikao cha Baraza la Wazee".
 
 ## 4. Admin dashboard

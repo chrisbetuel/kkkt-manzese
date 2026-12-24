@@ -8,11 +8,13 @@ import { errorText, useApi } from '../lib/api.js'
 import { useLang, useMeta } from '../lib/prefs.jsx'
 import { currentEvent, currentMinistry } from '../lib/corrections.js'
 import { postSubmission } from '../content.jsx'
+import { jumuiya } from '../data/site.js'
 
 /** Orodha ya jumuiya (taarifa za umma tu: jina, eneo, siku ya kukutana). */
 export function Jumuiya() {
   const { t } = useLang()
-  const { data, loading } = useApi('/jumuiya')
+  const { data: saved, loading } = useApi('/jumuiya')
+  const data = saved?.length ? saved : jumuiya
   useMeta(t('Jumuiya', 'Fellowships'))
   return (
     <>
@@ -20,10 +22,7 @@ export function Jumuiya() {
         title={t('Kanisa karibu na nyumbani kwako', 'Church close to your home')}
         intro={t('Jumuiya ni vikundi vya washirika wanaoishi eneo moja: wanaabudu, wanasaidiana na kutembeleana. Ofisi ya kanisa itakuunganisha na jumuiya ya eneo lako.', 'Fellowships are groups of members living in the same area who worship, support and visit one another. The church office will connect you with your area’s fellowship.')} />
       <Section tint="white" className="!pt-0">
-        {loading ? <Loading /> : !data?.length ? (
-          <Empty icon="users" title={t('Orodha ya jumuiya itawekwa hivi karibuni', 'The fellowship list will be published soon')}
-            action={<Link to="/wasiliana" className="btn-navy">{t('Wasiliana na ofisi', 'Contact the office')}</Link>} />
-        ) : (
+        {loading ? <Loading /> : (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {data.map((j) => (
               <div key={j.slug} className="card">

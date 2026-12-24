@@ -134,6 +134,21 @@ export const leadership = {
   committees: [],
 }
 
+// Jumuiya za usharika. Hutumika hadi ofisi iziweke kwenye admin (Jumuiya); baada ya hapo orodha ya admin hutumika.
+export const jumuiya = [
+  'Kanisani',
+  'Kagera',
+  'Kanani',
+  'Midizini',
+  'Sayuni',
+  'Bethlehemu',
+  'Amani kwa Mtogole',
+  'Tandale Sokoni',
+  'Manzese Kati',
+  'Ukombozi',
+  'Nazareti',
+].map((name) => ({ slug: name.toLowerCase().replace(/ /g, '-'), name }))
+
 export const departments = [
   {
     slug: 'kwaya-kuu',
