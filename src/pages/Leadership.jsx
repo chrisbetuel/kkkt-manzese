@@ -95,11 +95,14 @@ function LeaderGrid({ people, onView }) {
   )
 }
 
-/** Safu moja ya muundo wa uongozi: chombo na nafasi zake. */
-function StructureColumn({ icon, title, text, href, people, children }) {
+/** Safu moja ya muundo wa uongozi: ngazi, chombo na nafasi zake. */
+function StructureColumn({ no, icon, title, text, href, people = [], children }) {
   return (
-    <div className="rounded-3xl border border-line bg-white p-6 sm:p-7">
-      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-navy-950 text-gold-300"><Icon name={icon} className="h-5 w-5" /></span>
+    <div className="rounded-3xl border border-line bg-white p-6 md:p-5 lg:p-7">
+      <div className="flex items-center justify-between">
+        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-navy-950 text-gold-300"><Icon name={icon} className="h-5 w-5" /></span>
+        <span aria-hidden className="font-display text-3xl font-extrabold text-gold-300">{no}</span>
+      </div>
       <h3 className="mt-4 text-xl font-extrabold"><a href={href} className="hover:text-gold-700">{title}</a></h3>
       <p className="mt-1 text-sm text-soft">{text}</p>
       <ul className="mt-5 space-y-3 border-l-2 border-gold-300 pl-4">
@@ -115,9 +118,13 @@ function StructureColumn({ icon, title, text, href, people, children }) {
   )
 }
 
+const COMMITTEE_EMPTY = 'Majina ya wenyeviti yatawekwa hapa.'
+
 export default function Leadership() {
   const { leadership } = useSite()
   const { office, council, committees } = leadership
+  // jina la Katibu hutoka kwenye orodha ya viongozi, ili libadilike admin akibadilisha
+  const secretary = council.find((p) => p.role === 'Katibu wa Usharika')?.name
   const [zoom, setZoom] = useState(null) // { src, caption }
   useMeta('Uongozi wa Usharika')
 
@@ -127,55 +134,54 @@ export default function Leadership() {
         crumbs={['Uongozi']}
         eyebrow="Uongozi"
         title="Uongozi wa Usharika"
-        intro="Usharika una vyombo viwili tofauti: Ofisi Kuu ya Usharika yenye watumishi walioajiriwa, na Baraza la Wazee linalosimamia uongozi wa usharika."
+        intro="Uongozi wa usharika una ngazi kuu tatu: Ofisi Kuu, Baraza la Wazee na Kamati Tendaji."
       />
 
       <Section tint="cream" className="!py-12 sm:!py-16">
         <h2 className="mb-6 text-2xl font-extrabold">Muundo wa uongozi</h2>
-        <div className="grid items-start gap-5 md:grid-cols-2">
-          <StructureColumn icon="building" title="Ofisi Kuu ya Usharika" text="Watumishi wa kanisa" href="#ofisi-kuu" people={office} />
-          <StructureColumn icon="users" title="Baraza la Wazee" text="Usimamizi na uongozi wa usharika" href="#baraza-la-wazee" people={council}>
-            <li className="text-sm">
-              <a href="#kamati-ya-utendaji" className="block font-semibold text-ink hover:text-gold-700">Kamati ya Utendaji</a>
-              <span className="block text-soft">Wenyeviti wa kamati zote za usharika</span>
-            </li>
+        <div className="grid gap-5 md:grid-cols-3">
+          <StructureColumn no="1" icon="building" title="Ofisi Kuu" text="Watumishi wa kanisa" href="#ofisi-kuu" people={office} />
+          <StructureColumn no="2" icon="users" title="Baraza la Wazee" text="Wazee wote wa usharika, wakiongozwa na Katibu wa Usharika" href="#baraza-la-wazee" people={council} />
+          <StructureColumn no="3" icon="shield" title="Kamati Tendaji" text="Wenyeviti wa kamati zote za usharika" href="#kamati-tendaji"
+            people={committees.filter((c) => c.chairperson).map((c) => ({ role: c.name, name: c.chairperson }))}>
+            {!committees.some((c) => c.chairperson) && <li className="text-sm text-soft">{COMMITTEE_EMPTY}</li>}
           </StructureColumn>
         </div>
       </Section>
 
       <Section tint="white" id="ofisi-kuu" className="scroll-mt-20">
-        <SectionTitle eyebrow="Watumishi wa kanisa" title="Ofisi Kuu ya Usharika" intro="Watumishi wanaoendesha huduma na shughuli za kila siku za usharika." />
+        <SectionTitle eyebrow="Watumishi wa kanisa" title="Ofisi Kuu" intro="Watumishi wanaoendesha huduma na shughuli za kila siku za usharika." />
         <LeaderGrid people={office} onView={setZoom} />
       </Section>
 
       <Section tint="cream" id="baraza-la-wazee" className="scroll-mt-20">
-        <SectionTitle eyebrow="Uongozi wa usharika" title="Baraza la Wazee" intro="Chombo cha usimamizi na uongozi wa usharika." />
+        <SectionTitle eyebrow="Uongozi wa usharika" title="Baraza la Wazee" intro={`Linajumuisha wazee wote wa usharika, wakiongozwa na Katibu wa Usharika${secretary ? `, ${secretary}` : ''}.`} />
         <LeaderGrid people={council} onView={setZoom} />
+      </Section>
 
-        <div id="kamati-ya-utendaji" className="mt-12 scroll-mt-20 rounded-3xl border border-line bg-white p-6 sm:p-8">
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-700">Chini ya Baraza la Wazee</p>
-          <h3 className="mt-2 text-2xl font-extrabold">Kamati ya Utendaji</h3>
-          <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-soft">Inaundwa na wenyeviti wa kamati zote za usharika.</p>
-          {committees.length > 0 && (
-            <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {committees.map((c) => (
-                <li key={c.name} className="flex items-center gap-4 rounded-2xl border border-line bg-cream p-4">
-                  <Avatar
-                    src={c.photo}
-                    name={c.chairperson}
-                    className="h-16 w-16 shrink-0 rounded-full"
-                    onView={() => setZoom({ src: c.photo, caption: `${c.chairperson} — Mwenyekiti, ${c.name}` })}
-                  />
-                  <div className="min-w-0">
-                    <p className="font-bold text-ink">{c.name}</p>
-                    {c.chairperson && <p className="text-sm text-soft">Mwenyekiti: <span className="font-semibold text-ink">{c.chairperson}</span></p>}
-                    {c.description && <p className="mt-1 text-[13px] text-soft">{c.description}</p>}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
+      <Section tint="white" id="kamati-tendaji" className="scroll-mt-20">
+        <SectionTitle eyebrow="Kamati za usharika" title="Kamati Tendaji" intro="Inaundwa na wenyeviti wa kamati zote za usharika." />
+        {committees.length > 0 ? (
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {committees.map((c) => (
+              <li key={c.name} className="flex items-center gap-4 rounded-2xl border border-line bg-cream p-4">
+                <Avatar
+                  src={c.photo}
+                  name={c.chairperson}
+                  className="h-16 w-16 shrink-0 rounded-full"
+                  onView={() => setZoom({ src: c.photo, caption: `${c.chairperson} — Mwenyekiti, ${c.name}` })}
+                />
+                <div className="min-w-0">
+                  <h3 className="font-bold text-ink">{c.name}</h3>
+                  {c.chairperson && <p className="text-sm text-soft">Mwenyekiti: <span className="font-semibold text-ink">{c.chairperson}</span></p>}
+                  {c.description && <p className="mt-1 text-[13px] text-soft">{c.description}</p>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="rounded-2xl border border-line bg-cream p-6 text-[15px] text-soft">{COMMITTEE_EMPTY}</p>
+        )}
       </Section>
 
       <Lightbox

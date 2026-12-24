@@ -117,7 +117,7 @@ export const parishProjects = [
 ]
 
 // Uongozi rasmi wa usharika. Hutumika API ikishindwa, au pale admin bado ina majina ya zamani (tazama lib/corrections.js).
-// `office`: Ofisi Kuu ya Usharika (watumishi). `council`: Baraza la Wazee. Kamati husajiliwa kwenye admin tu.
+// `office`: Ofisi Kuu (watumishi). `council`: Baraza la Wazee. Kamati husajiliwa kwenye admin tu.
 export const leadership = {
   office: [
     { name: 'Rose Mbauka', role: 'Mchungaji', bio: 'Kuongoza usharika kiroho, kuhubiri Neno la Mungu na kuhudumia sakramenti.' },
@@ -139,37 +139,28 @@ export const departments = [
     slug: 'kwaya-kuu',
     name: 'Kwaya Kuu',
     leader: '[JAZA jina la kiongozi]',
-    meets: 'Mazoezi: Ijumaa & Jumapili',
+    meets: 'Mazoezi: Jumatatu, Jumatano na Ijumaa · Saa 10:00 jioni',
     color: 'from-navy-700 to-navy-900',
     icon: 'music',
     text: 'Huongoza kuabudu katika ibada za Jumapili na matukio ya kanisa.',
   },
   {
     slug: 'vijana',
-    name: 'Umoja wa Vijana (UKVKKKT)',
+    name: 'Umoja wa Vijana',
     leader: '[JAZA jina la kiongozi]',
-    meets: 'Kila Jumamosi jioni',
+    meets: 'Mazoezi ya kwaya: Jumatatu, Alhamisi na Jumamosi · Saa 1:30 usiku',
     color: 'from-gold-600 to-gold-800',
     icon: 'spark',
     text: 'Ibada, semina, michezo na miradi ya vijana.',
   },
   {
     slug: 'wanawake',
-    name: 'Umoja wa Wanawake (UWAKKKT)',
+    name: 'Umoja wa Wanawake',
     leader: '[JAZA jina la kiongozi]',
-    meets: 'Alhamisi & Jumapili',
+    meets: 'Mazoezi: Jumanne, Alhamisi na Jumamosi',
     color: 'from-navy-600 to-navy-800',
     icon: 'flower',
     text: 'Maombi, mafundisho na huduma kwa wahitaji.',
-  },
-  {
-    slug: 'wanaume',
-    name: 'Umoja wa Wanaume (UWAMKKKT)',
-    leader: '[JAZA jina la kiongozi]',
-    meets: 'Jumapili ya kwanza ya mwezi',
-    color: 'from-navy-800 to-navy-950',
-    icon: 'shield',
-    text: 'Uongozi wa familia, ujenzi na uchumi wa usharika.',
   },
   {
     slug: 'shule-ya-jumapili',
@@ -314,7 +305,6 @@ export const quickLinks = [
 // =============================================================
 
 export const involveOptions = [
-  { title: 'Jiandikishe kwa Ubatizo', text: 'Wewe au mtoto wako.', to: '/ubatizo', icon: 'cross' },
   { title: 'Jiunge na Kwaya / Kikundi', text: 'Tumia kipawa chako.', to: '/jiunge', icon: 'music' },
   { title: 'Jitolee Kuhudumu', text: 'Saidia katika huduma.', to: '/kujitolea', icon: 'hands' },
   { title: 'Toa Sadaka & Zaka', text: 'Changia kazi ya Injili.', to: '/michango', icon: 'hand' },
@@ -395,11 +385,3 @@ export const volunteerAreas = [
   'Michango na uhasibu',
   'Ujenzi na matengenezo',
 ]
-
-export const baptismChecklist = [
-  'Cheti cha kuzaliwa au kitambulisho',
-  'Majina ya wazazi na wadhamini',
-  'Watu wazima: mafundisho ya maandalizi ya ubatizo',
-  'Kupanga tarehe na ofisi ya kanisa',
-]
-

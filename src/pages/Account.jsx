@@ -6,6 +6,7 @@ import MembershipCard from '../components/MembershipCard.jsx'
 import Icon from '../components/Icon.jsx'
 import { apiFetch, apiUrl, errorText, useApi } from '../lib/api.js'
 import { useAuth, useLang, useMeta } from '../lib/prefs.jsx'
+import { ministryName } from '../lib/corrections.js'
 import { fmtDate, fmtTime, money } from '../lib/format.js'
 
 export default function Account() {
@@ -224,7 +225,7 @@ function Overview({ p }) {
           <ul className="mt-3 space-y-1.5">
             {p.ministries.map((m) => (
               <li key={m.slug} className="flex items-center justify-between gap-2 text-sm">
-                {m.onSite ? <Link to={`/idara/${m.slug}`} className="font-semibold hover:underline">{m.name}</Link> : <span className="font-semibold">{m.name}</span>}
+                {m.onSite ? <Link to={`/idara/${m.slug}`} className="font-semibold hover:underline">{ministryName(m.name)}</Link> : <span className="font-semibold">{ministryName(m.name)}</span>}
                 {m.role !== 'member' && <Badge>{m.role === 'leader' ? t('Kiongozi', 'Leader') : m.role === 'assistant' ? t('Msaidizi', 'Assistant') : m.role}</Badge>}
                 {m.voicePart && <Badge tone="navy">{m.voicePart}</Badge>}
               </li>
@@ -274,7 +275,7 @@ function Overview({ p }) {
 
       <div className="grid gap-3 sm:grid-cols-2 lg:col-span-3">
         <Link to="/maombi" className="btn-navy"><Icon name="hands" className="h-4 w-4" />{t('Tuma ombi la maombi', 'Send a prayer request')}</Link>
-        <Link to="/mahubiri" className="btn-navy"><Icon name="play" className="h-4 w-4" />{t('Mahubiri', 'Sermons')}</Link>
+        <Link to="/neno-la-leo" className="btn-navy"><Icon name="book" className="h-4 w-4" />{t('Neno la Leo', 'Word of the Day')}</Link>
       </div>
     </div>
   )

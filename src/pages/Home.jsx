@@ -5,7 +5,7 @@ import Icon from '../components/Icon.jsx'
 import { homeLinks } from '../data/nav.js'
 import { useSite } from '../content.jsx'
 import { CHURCH_PHOTOS as HERO_SLIDES, fallbackPhotos, photo } from '../lib/photos.js'
-import { LiveAndWord, Welcome, LatestSermons, MinistriesStrip, CareAndVisit, FindUs } from '../components/HomeSections.jsx'
+import { LiveAndWord, Welcome, MinistriesStrip, CareAndVisit, FindUs } from '../components/HomeSections.jsx'
 import { useMeta } from '../lib/prefs.jsx'
 
 const WRAP = 'container-x'
@@ -57,7 +57,7 @@ function HeroSlides({ className = '', sizes = '100vw' }) {
 // kadi ndefu za picha (kama "Daily Challenges / Group Saving")
 const FEATURES = [
   { to: '/maombi', title: 'Maombi', icon: 'hands', image: photo('mchungaji-madhabahu', true) },
-  { to: '/mahubiri', title: 'Mahubiri', icon: 'book', image: photo('mahubiri-mimbari', true) },
+  { to: '/neno-la-leo', title: 'Neno la Leo', icon: 'book', image: photo('mahubiri-mimbari', true) },
   { to: '/matukio', title: 'Matukio', icon: 'calendar', image: photo('ubatizo-familia', true) },
 ]
 
@@ -345,7 +345,6 @@ export default function Home() {
       )}
 
       <Welcome />
-      <LatestSermons />
       <MinistriesStrip />
       <CareAndVisit />
 

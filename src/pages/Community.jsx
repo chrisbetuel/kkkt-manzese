@@ -6,7 +6,7 @@ import Icon from '../components/Icon.jsx'
 import { EventCard } from './Events.jsx'
 import { errorText, useApi } from '../lib/api.js'
 import { useLang, useMeta } from '../lib/prefs.jsx'
-import { currentEvent } from '../lib/corrections.js'
+import { currentEvent, currentMinistry } from '../lib/corrections.js'
 import { postSubmission } from '../content.jsx'
 
 /** Orodha ya jumuiya (taarifa za umma tu: jina, eneo, siku ya kukutana). */
@@ -48,7 +48,8 @@ export function Jumuiya() {
 export function MinistryDetail() {
   const { slug } = useParams()
   const { t } = useLang()
-  const { data: d, loading, error } = useApi(`/ministries/${slug}`)
+  const { data, loading, error } = useApi(`/ministries/${slug}`)
+  const d = currentMinistry(data)
   useMeta(d?.name, d?.description)
 
   if (loading) return <Section tint="white"><Loading rows={1} /></Section>
@@ -84,7 +85,7 @@ export function MinistryDetail() {
 /** Kadi ya mgeni — "Mgeni? Karibu". */
 export function Visitor() {
   const { t } = useLang()
-  const [f, setF] = useState({ name: '', phone: '', email: '', area: '', heard: '', interest: '', followUp: true })
+  const [f, setF] = useState({ name: '', phone: '', email: '', area: '', interest: '', followUp: true })
   const [state, setState] = useState({ busy: false, ok: false, err: '' })
   useMeta(t('Mgeni? Karibu', 'New here? Welcome'))
   const set = (k) => (e) => setF({ ...f, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value })
@@ -93,7 +94,7 @@ export function Visitor() {
     e.preventDefault()
     setState({ busy: true, ok: false, err: '' })
     try {
-      await postSubmission('visitor', { name: f.name, phone: f.phone, email: f.email || undefined, eneo: f.area, alitusikiaje: f.heard, anapenda: f.interest, afuatiliwe: f.followUp ? 'Ndiyo' : 'Hapana' })
+      await postSubmission('visitor', { name: f.name, phone: f.phone, email: f.email || undefined, eneo: f.area, anapenda: f.interest, afuatiliwe: f.followUp ? 'Ndiyo' : 'Hapana' })
       setState({ busy: false, ok: true, err: '' })
     } catch (err) {
       setState({ busy: false, ok: false, err: errorText(err) })
@@ -114,7 +115,6 @@ export function Visitor() {
               <Input label={t('Simu', 'Phone')} name="phone" type="tel" value={f.phone} onChange={set('phone')} autoComplete="tel" />
               <Input label={t('Barua pepe (si lazima)', 'Email (optional)')} name="email" type="email" value={f.email} onChange={set('email')} />
               <Input label={t('Unaishi eneo gani?', 'Where do you live?')} name="area" value={f.area} onChange={set('area')} />
-              <Input label={t('Ulitusikiaje?', 'How did you hear about us?')} name="heard" value={f.heard} onChange={set('heard')} className="sm:col-span-2" />
               <Input as="textarea" label={t('Ungependa kujua nini zaidi / ombi lolote?', 'Anything you’d like to know or a request?')} name="interest" value={f.interest} onChange={set('interest')} className="sm:col-span-2" />
               <label className="flex items-start gap-3 text-sm sm:col-span-2">
                 <input type="checkbox" checked={f.followUp} onChange={set('followUp')} className="mt-1 h-4 w-4" />

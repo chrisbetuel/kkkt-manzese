@@ -96,9 +96,6 @@ export default function Live() {
       <Section tint="cream">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
           <h2 className="text-2xl font-extrabold">{t('Ibada na mahubiri yaliyopita', 'Past services & sermons')}</h2>
-          <Link to="/mahubiri" className="inline-flex items-center gap-1.5 text-sm font-bold hover:text-gold-700">
-            {t('Maktaba ya mahubiri', 'Sermon library')} <Icon name="arrow" className="h-4 w-4" />
-          </Link>
         </div>
         {data?.recordings?.length ? (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

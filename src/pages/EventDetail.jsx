@@ -5,7 +5,7 @@ import { PageIntro, Loading, Empty, BackLink, Input, ErrorNote, SuccessNote, Bad
 import Icon from '../components/Icon.jsx'
 import { apiFetch, apiUrl, errorText, useApi } from '../lib/api.js'
 import { useAuth, useLang, useMeta } from '../lib/prefs.jsx'
-import { currentEvent } from '../lib/corrections.js'
+import { currentEvent, ministryName } from '../lib/corrections.js'
 import { fmtDate, fmtTime, googleCalendarUrl, waShare } from '../lib/format.js'
 
 export default function EventDetail() {
@@ -53,7 +53,7 @@ export default function EventDetail() {
             <ul className="space-y-2 text-[15px]">
               {when && <li className="flex items-center gap-2"><Icon name="calendar" className="h-5 w-5 text-gold-600" />{when}</li>}
               {e.location && <li className="flex items-center gap-2"><Icon name="pin" className="h-5 w-5 text-gold-600" />{e.location}</li>}
-              {e.ministry && <li className="flex items-center gap-2"><Icon name="users" className="h-5 w-5 text-gold-600" />{e.ministry}</li>}
+              {e.ministry && <li className="flex items-center gap-2"><Icon name="users" className="h-5 w-5 text-gold-600" />{ministryName(e.ministry)}</li>}
               {e.organizer && <li className="flex items-center gap-2"><Icon name="user" className="h-5 w-5 text-gold-600" />{t('Mratibu', 'Organizer')}: {e.organizer}</li>}
             </ul>
             {e.description && <p className="mt-6 whitespace-pre-line text-[16px] leading-relaxed text-ink/80">{e.description}</p>}

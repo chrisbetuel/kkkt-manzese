@@ -17,7 +17,7 @@ export default function SermonDetail() {
   if (error || !s)
     return (
       <Section tint="white">
-        <Empty icon="book" title={t('Hubiri halikupatikana', 'Sermon not found')} action={<BackLink to="/mahubiri">{t('Mahubiri yote', 'All sermons')}</BackLink>} />
+        <Empty icon="book" title={t('Hubiri halikupatikana', 'Sermon not found')} action={<BackLink to="/tazama">{t('Tazama Ibada', 'Watch services')}</BackLink>} />
       </Section>
     )
 
@@ -53,7 +53,7 @@ export default function SermonDetail() {
             <a href={waShare(s.title, window.location.href)} target="_blank" rel="noreferrer" className="btn-navy w-full">
               <Icon name="whatsapp" className="h-4 w-4" /> {t('Shiriki kwa WhatsApp', 'Share on WhatsApp')}
             </a>
-            <BackLink to="/mahubiri">{t('Mahubiri yote', 'All sermons')}</BackLink>
+            <BackLink to="/tazama">{t('Tazama Ibada', 'Watch services')}</BackLink>
           </aside>
         </div>
       </Section>

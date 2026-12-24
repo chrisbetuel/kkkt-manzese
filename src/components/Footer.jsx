@@ -10,7 +10,7 @@ const FOOTER_PAGES = [
   { label: 'Ratiba ya Ibada', to: '/ratiba' },
   { label: 'Idara na Vikundi', to: '/idara' },
   { label: 'Matukio', to: '/matukio' },
-  { label: 'Mahubiri', to: '/mahubiri' },
+  { label: 'Neno la Leo', to: '/neno-la-leo' },
   { label: 'Maombi', to: '/maombi' },
   { label: 'Wasiliana', to: '/wasiliana' },
 ]

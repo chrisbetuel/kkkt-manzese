@@ -68,9 +68,6 @@ export default function Schedule() {
         </div>
         <div className="mt-10 rounded-2xl bg-parchment p-8 text-center">
           <div className="flex flex-wrap justify-center gap-3">
-            <Link to="/ubatizo" className="btn-primary">
-              Jiandikishe kwa Ubatizo
-            </Link>
             <Link to="/wasiliana" className="btn-navy">
               Wasiliana na ofisi ya kanisa
             </Link>

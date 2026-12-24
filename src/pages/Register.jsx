@@ -5,6 +5,7 @@ import { Section } from '../components/Section.jsx'
 import Icon from '../components/Icon.jsx'
 import { postMember, useSite } from '../content.jsx'
 import { useApi } from '../lib/api.js'
+import { currentMinistries, REMOVED_MINISTRIES } from '../lib/corrections.js'
 
 // ---- chaguo: [thamani (ya API), Kiswahili, English] ----
 const GENDERS = [
@@ -49,8 +50,6 @@ const DEPARTMENTS = [
   ['sunday_school', 'Shule ya Jumapili', 'Sunday School'],
   ['vijana', 'Vijana', 'Youth Ministry'],
   ['wanawake', 'Wanawake', "Women's Ministry"],
-  ['wanaume', 'Wanaume', "Men's Ministry"],
-  ['diakonia', 'Diakonia', 'Diakonia'],
   ['usafi', 'Usafi na Mazingira', 'Cleaning and Environment'],
   ['ukarimu', 'Ukarimu', 'Hospitality'],
   ['maombi', 'Maombi', 'Prayer Ministry'],
@@ -329,7 +328,7 @@ export default function Register() {
 
   // huduma na kwaya hai kutoka admin (orodha haijaandikwa kwenye msimbo); akiba ni orodha ya zamani
   const { data: ministries } = useApi('/ministries')
-  const live = (kind) => (ministries || []).filter((m) => m.kind === kind).map((m) => [m.key, m.name, m.name])
+  const live = (kind) => currentMinistries(ministries).filter((m) => m.kind === kind).map((m) => [m.key, m.name, m.name])
   const deptOpts = live('ministry').length ? [DEPARTMENTS[0], ...live('ministry'), DEPARTMENTS[DEPARTMENTS.length - 1]] : DEPARTMENTS
   const choirOpts = live('choir').length ? [...live('choir'), CHOIRS[CHOIRS.length - 1]] : CHOIRS
 
@@ -339,7 +338,9 @@ export default function Register() {
     try {
       const saved = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || 'null')
       if (saved?.d) {
-        setD({ ...EMPTY, ...saved.d, consent: false })
+        // rasimu ya zamani inaweza kuwa na huduma zilizoondolewa kwenye orodha
+        const departments = (saved.d.departments || []).filter((k) => !REMOVED_MINISTRIES.includes(k))
+        setD({ ...EMPTY, ...saved.d, departments, consent: false })
         setStep(Math.min(saved.step || 0, STEPS.length - 1))
         setMaxStep(Math.min(saved.maxStep || 0, STEPS.length - 1))
       }
@@ -1032,8 +1033,8 @@ export default function Register() {
                 {d.is_baptized === '0' && (
                   <p className="animate-fade-up rounded-xl border border-gold-200 bg-gold-50 px-4 py-3 text-sm text-ink/70">
                     {tx('Karibu! ', 'Welcome! ')}
-                    <Link to="/ubatizo" className="font-semibold text-gold-700 underline underline-offset-2">
-                      {tx('Soma kuhusu madarasa ya ubatizo', 'Learn about baptism classes')}
+                    <Link to="/wasiliana" className="font-semibold text-gold-700 underline underline-offset-2">
+                      {tx('Wasiliana na ofisi ya kanisa kuhusu ubatizo', 'Contact the church office about baptism')}
                     </Link>
                     .
                   </p>

@@ -18,9 +18,9 @@ Before starting, read the `leaders` migration and model, the admin resource for 
 }
 ```
 
-- `clergy` is **Ofisi Kuu ya Usharika** and `council` is **Baraza la Wazee**. `bio` is shown as the person's responsibilities.
+- `clergy` is **Ofisi Kuu** and `council` is **Baraza la Wazee**. `bio` is shown as the person's responsibilities.
 - All lists must be in the display order set in the admin.
-- `committees` feeds **Kamati ya Utendaji**. While it is missing or empty, the website shows only the description of the committee.
+- `committees` feeds **Kamati Tendaji**. While it is missing or empty, the website shows a short note that the names will be added. The three groups (Ofisi Kuu, Baraza la Wazee, Kamati Tendaji) are separate and equal in the display.
 - `/content` is cached for 60 seconds. Clear that cache when a leader or committee is saved.
 
 ## 2. Database
@@ -50,27 +50,33 @@ Felista Kambi's responsibility: Mlezi wa Watoto na Wanawake. Remove the remainin
 Also in the live data:
 
 - Settings, `pastorWelcome.name`: Rose Mbauka.
-- Settings, `involveOptions`: remove "Shiriki Ushuhuda" and "Pakia Hubiri".
+- Settings, `involveOptions`: remove "Shiriki Ushuhuda", "Pakia Hubiri" and "Jiandikishe kwa Ubatizo".
 - Settings, `sacraments`: Ubatizo Mtakatifu and Sakramenti ya Meza ya Bwana only.
-- Settings, `baptismChecklist`: replace "masomo ya katekism" with "mafundisho ya maandalizi ya ubatizo".
+- Settings, `baptismChecklist`: no longer used by the website; the setting can be removed.
 - Service times: "Katekesi / Shule ya Jumapili" becomes "Shule ya Jumapili"; the midweek time "18:30am" becomes "Saa 12:00 jioni – 1:30 usiku".
 - Event "masifa ya jioni" is the same service as "Ibada ya Katikati ya Wiki": rename it to that, with the time "Saa 12:00 jioni – 1:30 usiku", date "Kila siku", tag "Ibada" and description "Maombi na Neno".
+- Ministry "Kwaya Kuu", schedule: "Mazoezi: Jumatatu, Jumatano na Ijumaa · Saa 10:00 jioni".
+- Ministry "Umoja wa Wanawake", schedule: "Mazoezi: Jumanne, Alhamisi na Jumamosi".
+- Ministry "Umoja wa Vijana", schedule: "Mazoezi ya kwaya: Jumatatu, Alhamisi na Jumamosi · Saa 1:30 usiku".
+- Ministry names: remove the abbreviations "(UWAKKKT)" and "(UKVKKKT)".
+- Ministry "Uinjilisti", schedule: "Jumanne, Ijumaa na Jumamosi · Saa 1:30 usiku".
+- Ministries "Diakonia" and "Umoja wa Wanaume": deactivate them and hide them from the site. Do not delete them, because member records may refer to them.
 - Announcement "Kikao cha Halmashauri ya Usharika" becomes "Kikao cha Baraza la Wazee".
 
 ## 4. Admin dashboard
 
-- Leaders: label the two groups "Ofisi Kuu ya Usharika" and "Baraza la Wazee". Name, position, responsibilities, photo and order must be editable.
-- Committees ("Kamati ya Utendaji"): add, edit, remove, reorder, and set the chairperson and photo.
+- Leaders: label the two groups "Ofisi Kuu" and "Baraza la Wazee". Name, position, responsibilities, photo and order must be editable.
+- Committees ("Kamati Tendaji"): add, edit, remove, reorder, and set the chairperson and photo.
 - Use the existing role permissions and audit log.
 - Remove the testimonies screen (`/admin/testimonies`) and any sermon-upload submissions screen or filter.
 
 ## 5. Routes to remove
 
-- `sermon_upload` from the accepted types of `POST /api/submissions`.
+- `sermon_upload` and `baptism` from the accepted types of `POST /api/submissions`.
 - `ushuhuda` from `/ofisi/faili/{…}`.
-- `/ushuhuda` and `/mahubiri/pakia` from the sitemap and the server-side page titles, if present.
+- `/ushuhuda`, `/mahubiri/pakia` and `/ubatizo` from the sitemap and the server-side page titles, if present.
 
-**Decision needed before deleting data:** the `testimonies` table and old `sermon_upload` submissions hold people's real messages. Removing the screens and routes does not require deleting them. Back up and get the church's approval before dropping anything.
+**Decision needed before deleting data:** the `testimonies` table and old `sermon_upload` and `baptism` submissions hold people's real messages. Removing the screens and routes does not require deleting them. Back up and get the church's approval before dropping anything.
 
 ## 6. When the data is correct
 
@@ -80,5 +86,5 @@ Also in the live data:
 
 - `/api/content` returns the three lists in the saved order, and changes appear after saving.
 - Committee add, edit, reorder and remove, for a user with permission and one without.
-- `POST /api/submissions` rejects `sermon_upload`; all other types still work.
+- `POST /api/submissions` rejects `sermon_upload` and `baptism`; all other types still work.
 - Existing registration, membership and attendance tests still pass.

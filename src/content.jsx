@@ -3,7 +3,7 @@ import * as S from './data/site.js'
 import { apiFetch, apiUrl as _apiUrl } from './lib/api.js'
 import { fmtDate, fmtTime } from './lib/format.js'
 import {
-  currentChecklist, currentEvent, currentLeaders, currentPastorName, currentSacraments, fixTerms, serviceTime, withoutRemoved,
+  currentEvent, currentLeaders, currentMinistries, currentPastorName, currentSacraments, fixTerms, serviceTime, withoutRemoved,
 } from './lib/corrections.js'
 
 export const apiUrl = _apiUrl
@@ -41,7 +41,6 @@ const fallbackBundle = publicBundle({
   choirs: S.choirs,
   serviceTeams: S.serviceTeams,
   volunteerAreas: S.volunteerAreas,
-  baptismChecklist: S.baptismChecklist,
   services: [],
   departments: [],
   events: [],
@@ -73,13 +72,12 @@ function normalize(d) {
     choirs: nonEmpty(s.choirs, S.choirs),
     serviceTeams: nonEmpty(s.serviceTeams, S.serviceTeams),
     volunteerAreas: nonEmpty(s.volunteerAreas, S.volunteerAreas),
-    baptismChecklist: currentChecklist(nonEmpty(s.baptismChecklist, S.baptismChecklist)),
     homepage: s.homepage || {},
 
     services: nonEmpty(d.services, []).map((x) => ({
       day: x.day, name: fixTerms(x.name), time: serviceTime(x), note: x.note,
     })),
-    departments: nonEmpty(d.departments, []).map((x) => ({
+    departments: currentMinistries(d.departments).map((x) => ({
       slug: x.slug, name: x.name, kind: x.kind || 'ministry', leader: x.leader, meets: x.meets,
       icon: x.icon, color: x.color || 'from-navy-800 to-navy-950', text: x.description, image: x.imageUrl || '',
     })),
@@ -106,7 +104,7 @@ function normalize(d) {
     partnerWays: nonEmpty(d.partnerWays, []).map((x) => ({
       title: x.title, icon: x.icon, text: x.description,
     })),
-    // API: `clergy` = Ofisi Kuu ya Usharika, `council` = Baraza la Wazee, `committees` = kamati na wenyeviti wake
+    // API: `clergy` = Ofisi Kuu, `council` = Baraza la Wazee, `committees` = kamati na wenyeviti wake
     leadership: {
       office: currentLeaders(d.leadership?.clergy, S.leadership.office),
       council: currentLeaders(d.leadership?.council, S.leadership.council),

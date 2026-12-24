@@ -36,20 +36,19 @@ namba za M-Pesa/benki, majina ya viongozi, saa za ibada, n.k.).
 |------|---------|
 | `/` | Nyumbani — skrini moja isiyosogezwa (no scroll); utambulisho + viungo kwa kila sehemu |
 | `/kuhusu` | Kuhusu Sisi (Historia, Dira, Dhamira, Imani) |
-| `/uongozi` | Uongozi: Ofisi Kuu ya Usharika, Baraza la Wazee na Kamati ya Utendaji |
+| `/uongozi` | Uongozi: Ofisi Kuu, Baraza la Wazee na Kamati Tendaji |
 | `/ratiba` | Ratiba ya Ibada na Huduma |
 | `/idara` | Idara na Vikundi |
 | `/matukio` | Matukio na Kalenda |
-| `/mahubiri` | Habari na Mahubiri (sikiliza / tazama / soma) |
+| `/neno-la-leo` | Neno la Leo: andiko na tafakari kwa kila siku ya mwaka (`src/data/nenoLaLeo.js`) |
 | `/michango` | Sadaka, Zaka na Michango |
 | `/matunzio` | Picha na Video |
 | `/wasiliana` | Wasiliana Nasi (fomu + ramani) |
 | `/shiriki` | Shiriki Nasi (kitovu cha njia zote) |
-| `/ubatizo` | Jiandikishe kwa Ubatizo |
 | `/jiunge` | Jiunge na kwaya / timu (Kwaya Kuu, Vijana, Wamama, Kalvari) |
 | `/kujitolea` | Jiandikishe kujitolea |
 
-## Fomu (Contact, Ubatizo, Jiunge, Kujitolea)
+## Fomu (Contact, Jiunge, Kujitolea)
 
 Fomu zote kwa sasa zinaonyesha ujumbe wa mafanikio pekee (hazitumi popote).
 Kuunganisha na barua pepe / backend halisi:

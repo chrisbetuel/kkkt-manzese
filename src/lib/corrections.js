@@ -1,4 +1,4 @@
-import { baptismChecklist, sacraments, services } from '../data/site.js'
+import { sacraments, services } from '../data/site.js'
 
 // Marekebisho ya taarifa za zamani zilizobaki kwenye database ya admin.
 // Hubadilisha thamani za zamani zinazojulikana TU: ofisi ikisahihisha kwenye /admin, taarifa ya admin hutumika.
@@ -14,7 +14,7 @@ export const fixTerms = (s) =>
     : s
 
 // ---- sehemu zilizoondolewa ----
-const REMOVED_PATHS = ['/ushuhuda', '/mahubiri/pakia']
+const REMOVED_PATHS = ['/ushuhuda', '/mahubiri/pakia', '/ubatizo']
 export const withoutRemoved = (options) => options.filter((o) => !REMOVED_PATHS.includes(o.to))
 
 // ---- ibada na sakramenti ----
@@ -38,7 +38,27 @@ export function currentEvent(e) {
   return out
 }
 
-export const currentChecklist = (list) => (list.some((x) => /katekism/i.test(x)) ? baptismChecklist : list)
+// ---- huduma (idara) ----
+// [ratiba ya zamani kwenye database, ratiba mpya]
+const MEETS = {
+  'kwaya-kuu': ['Mazoezi: Ijumaa & Jumapili', 'Mazoezi: Jumatatu, Jumatano na Ijumaa · Saa 10:00 jioni'],
+  wanawake: ['Alhamisi & Jumapili', 'Mazoezi: Jumanne, Alhamisi na Jumamosi'],
+  vijana: ['Kila Jumamosi jioni', 'Mazoezi ya kwaya: Jumatatu, Alhamisi na Jumamosi · Saa 1:30 usiku'],
+  uinjilisti: ['Jumanne jioni', 'Jumanne, Ijumaa na Jumamosi · Saa 1:30 usiku'],
+}
+export const REMOVED_MINISTRIES = ['diakonia', 'wanaume']
+
+/** Majina ya umoja huonyeshwa bila vifupisho (UWAKKKT, UWAMKKKT, UKVKKKT). */
+export const ministryName = (s) =>
+  typeof s === 'string' ? s.replace(/\s*\(\s*(UWAKKKT|UWAMKKKT|UKVKKKT)\s*\)/gi, '') : s
+
+export const currentMinistry = (m) => {
+  if (!m) return m
+  const [old, now] = MEETS[m.slug] || []
+  return { ...m, name: ministryName(m.name), meets: now && m.meets === old ? now : m.meets }
+}
+export const currentMinistries = (list) =>
+  (list || []).filter((m) => !REMOVED_MINISTRIES.includes(m.slug)).map(currentMinistry)
 
 // ---- uongozi ----
 const OLD_NAMES = ['rose machui', 'neema', 'judith']

@@ -2,11 +2,33 @@ import { Link } from 'react-router-dom'
 import Icon from './Icon.jsx'
 import { Section, SectionTitle } from './Section.jsx'
 import { Badge } from './ui.jsx'
-import { VerseCard } from '../pages/Devotions.jsx'
-import { SermonCard } from '../pages/Sermons.jsx'
 import { useApi } from '../lib/api.js'
+import { fmtDate } from '../lib/format.js'
 import { useLang } from '../lib/prefs.jsx'
 import { useSite } from '../content.jsx'
+
+/** Kadi ya aya ya leo (inatumika pia ukurasa wa mwanzo). Haionyeshi chochote kama ofisi haijaweka neno. */
+function VerseCard({ d, compact = false }) {
+  const { t, lang } = useLang()
+  if (!d) return null
+  return (
+    <figure className="relative overflow-hidden rounded-3xl bg-navy-950 p-6 text-white shadow-card sm:p-8">
+      <div aria-hidden className="absolute -right-12 -top-12 h-40 w-40 rounded-full bg-gold-500/20 blur-2xl" />
+      <p className="relative text-[11px] font-bold uppercase tracking-[0.22em] text-gold-300">
+        {d.isToday === false ? fmtDate(d.date, { lang }) : t('Neno la Leo', 'Today’s Word')}
+      </p>
+      <blockquote className={`relative mt-3 font-semibold leading-snug text-white ${compact ? 'text-lg' : 'text-xl sm:text-2xl'}`}>
+        “{d.verseText}”
+      </blockquote>
+      <figcaption className="relative mt-3 text-sm font-bold text-gold-300">— {d.verseReference}</figcaption>
+      {compact && (
+        <Link to={`/neno-la-leo/${d.date}`} className="relative mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-white hover:text-gold-300">
+          {t('Soma tafakari', 'Read the reflection')} <Icon name="arrow" className="h-4 w-4" />
+        </Link>
+      )}
+    </figure>
+  )
+}
 
 /** Tazama Ibada + Neno la Leo (aya huonyeshwa tu kama ofisi imeweka — haibuniwi). */
 export function LiveAndWord() {
@@ -78,26 +100,6 @@ export function Welcome() {
   )
 }
 
-export function LatestSermons() {
-  const { t } = useLang()
-  const { data } = useApi('/sermons?per_page=6')
-  const items = (data?.data || []).slice(0, 3)
-  if (!items.length) return null
-  return (
-    <Section tint="white">
-      <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-        <SectionTitle eyebrow={t('Mafundisho', 'Teaching')} title={t('Mahubiri ya hivi karibuni', 'Latest sermons')} />
-        <Link to="/mahubiri" className="-mt-8 inline-flex items-center gap-1.5 text-sm font-bold hover:text-gold-700 sm:mt-0">
-          {t('Mahubiri yote', 'All sermons')} <Icon name="arrow" className="h-4 w-4" />
-        </Link>
-      </div>
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {items.map((s) => <SermonCard key={s.slug} s={s} />)}
-      </div>
-    </Section>
-  )
-}
-
 export function MinistriesStrip() {
   const { t } = useLang()
   const { departments } = useSite()
@@ -111,7 +113,7 @@ export function MinistriesStrip() {
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy-950 text-gold-300"><Icon name={d.icon || 'hands'} className="h-5 w-5" /></span>
             <span className="min-w-0">
               <span className="block truncate text-[15px] font-bold">{d.name}</span>
-              {d.meets && <span className="block truncate text-[12px] text-soft">{d.meets}</span>}
+              {d.meets && <span className="block text-[12px] leading-snug text-soft">{d.meets}</span>}
             </span>
           </Link>
         ))}

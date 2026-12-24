@@ -16,7 +16,6 @@ export const navGroups = [
       { sw: 'Ratiba ya Ibada', en: 'Service Times', to: '/ratiba' },
       { sw: 'Tazama Ibada Mubashara', en: 'Watch Live', to: '/tazama' },
       { sw: 'Sadaka na Michango', en: 'Giving', to: '/michango' },
-      { sw: 'Ubatizo', en: 'Baptism', to: '/ubatizo' },
     ],
   },
   {
@@ -31,12 +30,9 @@ export const navGroups = [
   { sw: 'Jumuiya', en: 'Fellowships', to: '/jumuiya' },
   { sw: 'Matukio', en: 'Events', to: '/matukio' },
   {
-    sw: 'Mafundisho', en: 'Teaching', to: '/mahubiri',
+    sw: 'Mafundisho', en: 'Teaching', to: '/neno-la-leo',
     items: [
-      { sw: 'Mahubiri', en: 'Sermons', to: '/mahubiri' },
-      { sw: 'Neno la Leo', en: 'Daily Devotion', to: '/neno-la-leo' },
-      { sw: 'Mipango ya Kusoma Biblia', en: 'Bible Reading Plans', to: '/mipango-ya-kusoma' },
-      { sw: 'Elimu ya Kikristo', en: 'Christian Education', to: '/elimu' },
+      { sw: 'Neno la Leo', en: 'Word of the Day', to: '/neno-la-leo' },
     ],
   },
   {

@@ -13,13 +13,11 @@ const Schedule = page(() => import('./pages/Schedule.jsx'))
 const Departments = page(() => import('./pages/Departments.jsx'))
 const Events = page(() => import('./pages/Events.jsx'))
 const EventDetail = page(() => import('./pages/EventDetail.jsx'))
-const Sermons = page(() => import('./pages/Sermons.jsx'))
 const SermonDetail = page(() => import('./pages/SermonDetail.jsx'))
 const Giving = page(() => import('./pages/Giving.jsx'))
 const Gallery = page(() => import('./pages/Gallery.jsx'))
 const Contact = page(() => import('./pages/Contact.jsx'))
 const Involve = page(() => import('./pages/Involve.jsx'))
-const Baptism = page(() => import('./pages/Baptism.jsx'))
 const JoinTeam = page(() => import('./pages/JoinTeam.jsx'))
 const Volunteer = page(() => import('./pages/Volunteer.jsx'))
 const Prayer = page(() => import('./pages/Prayer.jsx'))
@@ -29,8 +27,6 @@ const Live = page(() => import('./pages/Live.jsx'))
 const News = page(() => import('./pages/News.jsx'))
 const NewsDetail = page(() => import('./pages/News.jsx'), 'NewsDetail')
 const Devotions = page(() => import('./pages/Devotions.jsx'))
-const ReadingPlans = page(() => import('./pages/Devotions.jsx'), 'ReadingPlans')
-const ReadingPlanDetail = page(() => import('./pages/Devotions.jsx'), 'ReadingPlanDetail')
 const Library = page(() => import('./pages/Library.jsx'))
 const LibraryDetail = page(() => import('./pages/Library.jsx'), 'LibraryDetail')
 const Projects = page(() => import('./pages/Projects.jsx'))
@@ -64,22 +60,20 @@ export default function App() {
             <Route path="/ratiba" element={<Schedule />} />
             <Route path="/tazama" element={<Live />} />
             <Route path="/idara" element={<Departments />} />
+            <Route path="/idara/diakonia" element={<Navigate to="/idara" replace />} />
+            <Route path="/idara/wanaume" element={<Navigate to="/idara" replace />} />
             <Route path="/huduma" element={<Departments />} />
             <Route path="/idara/:slug" element={<MinistryDetail />} />
             <Route path="/jumuiya" element={<Jumuiya />} />
             <Route path="/matukio" element={<Events />} />
             <Route path="/matukio/:slug" element={<EventDetail />} />
-            <Route path="/mahubiri" element={<Sermons />} />
             <Route path="/mahubiri/:slug" element={<SermonDetail />} />
             <Route path="/habari" element={<News />} />
             <Route path="/habari/:slug" element={<NewsDetail />} />
             <Route path="/neno-la-leo" element={<Devotions />} />
             <Route path="/neno-la-leo/:date" element={<Devotions />} />
-            <Route path="/mipango-ya-kusoma" element={<ReadingPlans />} />
-            <Route path="/mipango-ya-kusoma/:slug" element={<ReadingPlanDetail />} />
             <Route path="/maktaba" element={<Library />} />
             <Route path="/maktaba/:slug" element={<LibraryDetail />} />
-            <Route path="/elimu" element={<Library />} />
             <Route path="/miradi" element={<Projects />} />
             <Route path="/miradi/:slug" element={<ProjectDetail />} />
             <Route path="/michango" element={<Giving />} />
@@ -89,11 +83,15 @@ export default function App() {
             <Route path="/karibu" element={<Visitor />} />
 
             <Route path="/shiriki" element={<Involve />} />
-            <Route path="/ubatizo" element={<Baptism />} />
             <Route path="/jiunge" element={<JoinTeam />} />
             <Route path="/kujitolea" element={<Volunteer />} />
             {/* sehemu zilizoondolewa — viungo vya zamani visivunjike */}
-            <Route path="/mahubiri/pakia" element={<Navigate to="/mahubiri" replace />} />
+            <Route path="/mahubiri" element={<Navigate to="/neno-la-leo" replace />} />
+            <Route path="/mahubiri/pakia" element={<Navigate to="/neno-la-leo" replace />} />
+            <Route path="/mipango-ya-kusoma" element={<Navigate to="/neno-la-leo" replace />} />
+            <Route path="/mipango-ya-kusoma/:slug" element={<Navigate to="/neno-la-leo" replace />} />
+            <Route path="/elimu" element={<Navigate to="/neno-la-leo" replace />} />
+            <Route path="/ubatizo" element={<Navigate to="/ratiba" replace />} />
             <Route path="/ushuhuda" element={<Navigate to="/" replace />} />
             <Route path="/maombi" element={<Prayer />} />
             <Route path="/jisajili" element={<Register />} />
